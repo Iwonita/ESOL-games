@@ -3,7 +3,7 @@
 function money(t){return String(t==null?'':t).replace(/£\s?(\d+)(?:\.(\d\d))?/g,function(m,p,c){p=+p;c=c?+c:0;var s=p?p+(p===1?' pound':' pounds'):'';if(c)s+=p?' '+c:c+' pence';return s||'0 pounds';}).replace(/\b(\d+)p\b/g,'$1 pence');}
 function U(t){return new S(money(t));}U.prototype=S.prototype;U.__money=1;window.SpeechSynthesisUtterance=U;})();</script>
 <meta charset="UTF-8">
-<!-- ESOL-ACCESS v1 (22 Nov 2026): course links last 60 days; teacher device always open; works offline -->
+<!-- ESOL-ACCESS v2 (2 Dec 2026): any game link works for 60 days from the learner's first visit (course links: 60 days from the course start); teacher device always open; works offline -->
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#012169"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <script>
 (function(){
@@ -22,11 +22,12 @@ function U(t){return new S(money(t));}U.prototype=S.prototype;U.__money=1;window
  window.ESOL={teacher:teacher,code:code,start:d,mk:mk,parse:parse,day:day,date:date,LIFE:LIFE,
    link:function(u){var cc=null;try{cc=ls.getItem('esolTC')||ls.getItem('esolC')}catch(e){}if(!cc)return u;return u+(u.indexOf('?')<0?'?':'&')+'c='+cc}};
  window.ESOLQR=function(el,o){if(o&&o.text)o.text=ESOL.link(o.text);return new QRCode(el,o)};
- var ok=teacher||(d!=null&&today>=d-30&&today<d+LIFE)||(d==null&&Date.now()<OLD_END);
- if(ok){window.ESOL.until=teacher?null:(d!=null?date(d+LIFE):null);
+ var F=null;if(!teacher&&d==null){try{F=parseInt(ls.getItem('esolF'),10);if(!isFinite(F)){F=today;ls.setItem('esolF',String(F))}}catch(e){F=today}}
+ var ok=teacher||(d!=null&&today>=d-30&&today<d+LIFE)||(d==null&&(today<F+LIFE||Date.now()<OLD_END));
+ if(ok){window.ESOL.until=teacher?null:(d!=null?date(d+LIFE):date(Math.max(F+LIFE,day(OLD_END))));
    if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})});return}
  window.ESOL.blocked=true;
- var ended=d!=null;
+ var ended=true;
  document.write('<style>body>*:not(#esolgate){display:none!important}#esolgate{position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:#eef3fb;font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;padding:24px;text-align:center}#esolgate div{max-width:640px;background:#fff;border:4px solid #012169;border-radius:24px;padding:28px 24px;box-shadow:0 8px 0 rgba(0,0,0,.12)}#esolgate h1{color:#012169;font-size:clamp(28px,6vw,48px);margin:.2em 0}#esolgate p{font-size:clamp(20px,4vw,30px);color:#262626;margin:.4em 0}</style>');
  addEventListener('DOMContentLoaded',function(){var g=document.createElement('div');g.id='esolgate';
    g.innerHTML='<div><svg viewBox="0 0 60 30" width="150" height="75"><clipPath id="gs"><path d="M0,0 v30 h60 v-30 z"/></clipPath><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#C8102E" stroke-width="4" clip-path="url(#gs)"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></svg>'+
