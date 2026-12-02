@@ -304,17 +304,17 @@ textarea.tbox{flex:none;resize:none;overflow:hidden;line-height:1.3;white-space:
 <div id="modal" class="hide" onclick="if(event.target===this)this.classList.add('hide')"><div class="mbox" id="mbox"></div></div>
 <script>
 const IMG={};
-/* ======================= CONTENT – Sport (home practice; new examples, not from the slides or workbooks; no Stretch; v2: more writing practice) ======================= */
+/* ======================= CONTENT – Sport (v4, 1 Dec 2026: matches the re-made Sports lesson – play/go/do, could/couldn’t; home practice; new examples, not from the slides or workbooks; no Stretch; v2: more writing practice) ======================= */
 const L1=[
 {id:'sport',name:'Sports',icon:'⚽',type:'mcq',instr:'Look at the picture. Choose the sport.',
- lesson:{title:'Sports',rules:['football ⚽ • swimming 🏊','running 🏃 • cycling 🚴'],examples:['I like <b>swimming</b>.']},
- items:[['⚽','football',['running','cycling']],['🏊','swimming',['football','cycling']],['🏃','running',['swimming','football']],['🚴','cycling',['running','swimming']],['🥅','football',['swimming','cycling']],['🚲','cycling',['football','running']],['👟','running',['swimming','cycling']],['🌊','swimming',['running','football']]].map(([e,a,o])=>({emo:e,q:'What is the sport?',a,opts:[a,...o]}))},
+ lesson:{title:'Sports',rules:['football ⚽ • swimming 🏊 • running 🏃 • cycling 🚴','tennis 🎾 • badminton 🏸 • walking 🚶 • yoga 🧘'],examples:['I like <b>swimming</b>.']},
+ items:[['⚽','football',['running','tennis']],['🏊','swimming',['football','yoga']],['🏃','running',['walking','football']],['🚴','cycling',['running','swimming']],['🎾','tennis',['badminton','football']],['🏸','badminton',['tennis','cycling']],['🚶','walking',['running','yoga']],['🧘','yoga',['swimming','walking']]].map(([e,a,o])=>({emo:e,q:'What is the sport?',a,opts:[a,...o]}))},
 {id:'spell',name:'Missing letter',icon:'🔤',type:'gaps',n:1,instr:'Tap the missing letter.',
  lesson:{title:'Spelling',rules:['Look at the picture.','Say the word slowly.','Which letter is missing?'],examples:['f _ otball → f<b>o</b>otball']},
  items:[['football','⚽'],['swimming','🏊'],['running','🏃'],['cycling','🚴'],['swim','🏊'],['run','🏃'],['ball','⚽'],['bike','🚲']].map(([w,e])=>({w,emo:e}))},
-{id:'playgo',name:'play or go?',icon:'🏃',type:'mcq',instr:'Choose play or go.',
- lesson:{title:'play / go',rules:['<b>play</b> football','<b>go</b> swimming • <b>go</b> running • <b>go</b> cycling'],examples:['On Sunday I <b>go</b> cycling.']},
- items:[['On Sunday I ___ cycling.','go'],['My son ___ football at school.','plays'],['We ___ running in the park.','go'],['They ___ football on Saturday.','play'],['I ___ swimming at the leisure centre.','go'],['My friends ___ football after work.','play']].map(([q,a])=>({q,a,opts:a==='plays'?['plays','goes']:['play','go']}))},
+{id:'playgo',name:'play, go or do?',icon:'🏃',type:'mcq',instr:'Choose play, go or do.',
+ lesson:{title:'play / go / do',rules:['<b>play</b> + games with a ball: play football','<b>go</b> + -ing: go swimming, go running','<b>do</b> + no ball: do yoga, do boxing'],examples:['On Sunday I <b>go</b> cycling.']},
+ items:[['On Sunday I ___ cycling.','go'],['We ___ football in the park.','play'],['I ___ yoga at home.','do'],['We ___ running on Monday.','go'],['They ___ tennis on Friday.','play'],['I ___ swimming at the leisure centre.','go'],['My friends ___ boxing at the gym.','do'],['We ___ badminton after work.','play']].map(([q,a])=>({q,a,opts:['play','go','do']}))},
 {id:'can',name:'can or can’t?',icon:'💪',type:'mcq',instr:'Look at ✔ or ✘. Choose can or can’t.',
  lesson:{title:'can / can’t',rules:['✔ I <b>can</b> swim.','✘ I <b>can’t</b> swim. (can’t = cannot)','<b>can</b> + verb – no to, no -s'],examples:['My daughter <b>can</b> ride a bike. ✔']},
  items:[['My daughter ___ ride a bike. ✔','can'],['My grandad ___ run. ✘','can’t'],['I ___ play football. ✔','can'],['Ahmed ___ swim. ✘','can’t'],['We ___ ride bikes. ✔','can'],['She ___ play tennis. ✘','can’t'],['My brother ___ run fast. ✔','can'],['They ___ swim. ✘','can’t']].map(([q,a])=>({q,a,opts:['can','can’t']}))},
@@ -360,14 +360,20 @@ const L1=[
 ];
 const L2=[
 {id:'sport2',name:'Sports',icon:'🎾',type:'mcq',instr:'Look at the picture. Choose the sport.',
- lesson:{title:'8 sports',rules:['football ⚽ • swimming 🏊 • running 🏃 • cycling 🚴','tennis 🎾 • badminton 🏸 • cricket 🏏 • boxing 🥊'],examples:['My son plays <b>cricket</b>.']},
- items:[['🎾','tennis',['badminton','cricket']],['🏸','badminton',['tennis','boxing']],['🏏','cricket',['tennis','football']],['🥊','boxing',['cricket','running']],['⚽','football',['cricket','tennis']],['🏊','swimming',['boxing','cycling']],['🚴','cycling',['running','badminton']],['🏃','running',['cycling','boxing']]].map(([e,a,o])=>({emo:e,q:'What is the sport?',a,opts:[a,...o]}))},
+ lesson:{title:'12 sports',rules:['football ⚽ • swimming 🏊 • running 🏃 • cycling 🚴','tennis 🎾 • badminton 🏸 • cricket 🏏 • boxing 🥊','yoga 🧘 • karate 🥋 • gymnastics 🤸 • golf ⛳'],examples:['My son does <b>karate</b>.']},
+ items:[['🎾','tennis',['badminton','cricket']],['🏸','badminton',['tennis','boxing']],['🏏','cricket',['golf','football']],['🥊','boxing',['karate','running']],['🥋','karate',['boxing','yoga']],['🤸','gymnastics',['yoga','karate']],['⛳','golf',['cricket','tennis']],['🧘','yoga',['gymnastics','swimming']],['⚽','football',['cricket','tennis']],['🏊','swimming',['boxing','cycling']],['🚴','cycling',['running','golf']],['🏃','running',['cycling','boxing']]].map(([e,a,o])=>({emo:e,q:'What is the sport?',a,opts:[a,...o]}))},
 {id:'pgd',name:'play, go or do?',icon:'🏸',type:'mcq',instr:'Choose play, go or do.',
- lesson:{title:'play / go / do',rules:['<b>play</b> + games with a ball','<b>go</b> + -ing activities','<b>do</b> + exercise, no ball'],examples:['<b>play</b> badminton • <b>go</b> cycling • <b>do</b> boxing']},
- items:[['___ badminton','play'],['___ boxing','do'],['___ running','go'],['___ cricket','play'],['___ swimming','go'],['___ yoga','do'],['___ tennis','play'],['___ cycling','go'],['___ karate','do']].map(([q,a])=>({q,a,opts:['play','go','do']}))},
+ lesson:{title:'play / go / do',rules:['<b>play</b> + games with a ball or against a person','<b>go</b> + -ing activities','<b>do</b> + no ball, often alone'],examples:['<b>play</b> golf • <b>go</b> walking • <b>do</b> gymnastics']},
+ items:[['___ badminton','play'],['___ boxing','do'],['___ running','go'],['___ golf','play'],['___ gymnastics','do'],['___ walking','go'],['___ cricket','play'],['___ karate','do'],['___ cycling','go'],['___ basketball','play'],['___ yoga','do'],['___ swimming','go']].map(([q,a])=>({q,a,opts:['play','go','do']}))},
+{id:'swords',name:'Sport words',icon:'🏆',type:'mcq',instr:'Choose the right word.',
+ lesson:{title:'Sport words',rules:['<b>coach</b> – teaches the players • <b>team</b> – a group of players','<b>match</b> – a game • <b>court</b> – tennis, badminton • <b>pitch</b> – football, cricket','<b>win → won</b> • <b>lose → lost</b>'],examples:['Our <b>team</b> won the <b>match</b> 2 – 1.']},
+ items:[['The ___ teaches the players.','coach',['team','match']],['We play badminton on a ___ .','court',['pitch','pool']],['There are eleven players in a football ___ .','team',['coach','court']],['I watched the ___ on TV last night.','match',['coach','membership']],['Our team ___ 3 – 1. We were happy!','won',['lost','win']],['They ___ 0 – 4. They were sad.','lost',['won','lose']],['With a gym ___ card, classes are half price.','membership',['match','team']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
+{id:'sdesc',name:'Describing sports',icon:'💪',type:'mcq',instr:'Choose the describing word.',
+ lesson:{title:'Describing sports',rules:['<b>healthy</b> – good for your body • <b>exciting</b> – you can’t wait to see','<b>dangerous</b> – it can hurt you • <b>tiring</b> – you feel very tired','<b>safe</b> – it can’t hurt you'],examples:['Swimming is good for your heart. It is <b>healthy</b>.']},
+ items:[['Swimming is good for your heart. It is ___ .','healthy',['dangerous','tiring']],['The match was 3 – 3 at the end! It was ___ .','exciting',['safe','tiring']],['Boxing can hurt you. It is ___ .','dangerous',['safe','healthy']],['I ran for two hours. It was very ___ .','tiring',['exciting','safe']],['Walking is easy and ___ for older people.','safe',['dangerous','exciting']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
 {id:'spell',name:'Two missing letters',icon:'🔤',type:'gaps',n:2,instr:'Tap the TWO missing letters.',
  lesson:{title:'Spelling',rules:['Say the word in parts: bad-min-ton, crick-et.','The missing letters are not together.'],examples:['t _ nn _ s → t<b>e</b>nn<b>i</b>s']},
- items:[['tennis','🎾'],['badminton','🏸'],['cricket','🏏'],['boxing','🥊'],['football','⚽'],['swimming','🏊'],['running','🏃'],['cycling','🚴'],['quickly','⚡'],['carefully','🦺']].map(([w,e])=>({w,emo:e}))},
+ items:[['tennis','🎾'],['badminton','🏸'],['cricket','🏏'],['boxing','🥊'],['karate','🥋'],['gymnastics','🤸'],['football','⚽'],['swimming','🏊'],['cycling','🚴'],['healthy','💪'],['quickly','⚡'],['carefully','🦺']].map(([w,e])=>({w,emo:e}))},
 {id:'adv',name:'Make the adverb',icon:'🏃',type:'mcq',instr:'Choose the adverb.',
  lesson:{title:'Adverbs of manner',rules:['quick → quick<b>ly</b> • careful → careful<b>ly</b>','easy → eas<b>ily</b>','good → <b>well</b> • fast → <b>fast</b> • hard → <b>hard</b>'],examples:['She is a good player. → She plays <b>well</b>.']},
  items:[['She is a quick swimmer. She swims ___ .','quickly',['quick','quicker']],['He is a good boxer. He boxes ___ .','well',['good','goodly']],['They are careful cyclists. They cycle ___ .','carefully',['careful','carefuly']],['I am a slow runner. I run ___ .','slowly',['slow','slowy']],['The game is easy for her. She wins ___ .','easily',['easyly','easy']],['He is a fast runner. He runs ___ .','fast',['fastly','fasts']],['She is a hard worker. She trains ___ .','hard',['hardly','hards']],['My dad is a quiet player. He plays ___ .','quietly',['quiet','quietlly']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
@@ -377,12 +383,15 @@ const L2=[
 {id:'advorder',name:'Build the sentence',icon:'🧩',type:'order',instr:'Put the words in order.',
  lesson:{title:'Word order',rules:['Who + verb + (what) + adverb'],examples:['She plays tennis very well.']},
  items:[['My brother plays cricket very well','.'],['She rides her bike carefully','.'],['I can run quite fast','.'],['They play badminton badly','.'],['He trains hard every day','.']].map(([s,end])=>({w:s.split(' '),end}))},
-{id:'because',name:'because',icon:'💬',type:'mcq',instr:'Choose the best reason.',long:true,
- lesson:{title:'because',rules:['<b>because</b> + a reason','It answers <b>Why?</b>'],examples:['I go cycling <b>because</b> it is healthy.']},
- items:[['I go swimming every week because ___ .','it is good for my back',['it is Tuesday','I am tired']],['I don’t play football because ___ .','I don’t like team sports',['it is a ball','I like it']],['She does boxing because ___ .','it makes her strong',['it is boxing','she is a boxer']],['We play badminton in the evening because ___ .','the sports hall is free then',['we are badminton','it is evening']],['He goes cycling to work because ___ .','it is cheap and healthy',['he is work','it is a bike']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
-{id:'join',name:'Join the sentences',icon:'🔗',type:'order',instr:'Put the words in order.',
- lesson:{title:'Join with because',rules:['sentence 1 + <b>because</b> + sentence 2'],examples:['I like tennis because it is fun.']},
- items:[['I like tennis because it is fun','.'],['She goes running because she wants to be fit','.'],['We play cricket because our friends play it','.'],['He doesn’t swim because the water is cold','.']].map(([s,end])=>({w:s.split(' '),end}))},
+{id:'could',name:'can or could?',icon:'🧒',type:'mcq',instr:'Look at the time words. Choose the right word.',
+ lesson:{title:'could / couldn’t',rules:['NOW: I <b>can</b> swim.','IN THE PAST: I <b>could</b> swim when I was five.','✘ I <b>couldn’t</b> ride a bike as a child.'],examples:['When I was a child, I <b>could</b> run fast.']},
+ items:[['When I was six, I ___ swim. ✔','could',['can','couldn’t']],['Now I ___ run 5 km. ✔','can',['could','couldn’t']],['Last year she ___ play tennis. ✘','couldn’t',['can’t','could']],['My grandad ___ ride a horse when he was young. ✔','could',['can','can’t']],['Yesterday we ___ play. It was raining. ✘','couldn’t',['can’t','could']],['My son is two. He ___ swim yet. ✘','can’t',['couldn’t','could']],['Five years ago I ___ speak English. ✘','couldn’t',['can’t','could']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
+{id:'couldq',name:'Could you …?',icon:'💬',type:'mcq',instr:'Choose the right words.',
+ lesson:{title:'Questions and short answers',rules:['<b>Could</b> you swim as a child?','Yes, I <b>could</b>. / No, I <b>couldn’t</b>.','could + verb: She could <b>run</b>. ✘ She could ran.'],examples:['Could he ride a bike? ✘ → No, he couldn’t.']},
+ items:[['Could you swim as a child? ✔','Yes, I could.',['Yes, I can.','Yes, I did.']],['Could she ride a bike? ✘','No, she couldn’t.',['No, she can’t.','No, she didn’t.']],['___ you play football when you were young?','Could',['Can','Did could']],['When I was ten, I could ___ very fast.','run',['ran','running']],['She couldn’t ___ when she was a child.','swim',['swam','swimming']]].map(([q,a,o])=>({q,a,opts:[a,...o]}))},
+{id:'thennow',name:'Then and now',icon:'🔗',type:'order',instr:'Put the words in order. Make ONE long sentence.',
+ lesson:{title:'Then and now',rules:['past: could / couldn’t','now: can / can’t','join with <b>, but</b>'],examples:['I couldn’t swim as a child<b>, but</b> now I can swim quite well.']},
+ items:[['I couldn’t swim as a child, but now I can swim quite well','.'],['She could run fast, but now she can’t run at all','.'],['He couldn’t ride a bike, but now he cycles to work','.'],['When I was young, I could play tennis very well','.']].map(([s,end])=>({w:s.split(' '),end}))},
 {id:'read',name:'Reading: Jamal',icon:'📖',type:'reading',instr:'Read the text. Answer the questions.',title:'My new hobby – by Jamal Ahmed',
  text:['Last year I worked long hours and I never did any sport. I felt stressed, so my friend invited me to a badminton club.','At first I played badly and I lost every game, but the coach explained the rules patiently. Now I can play quite well, and I won my first match last month.','I go twice a week because the club is cheap and friendly. I don’t play tennis because the courts are too far from my house.'],
  lesson:{title:'Reading for detail',rules:['Find the key word in the question.','<b>Why?</b> → look for <b>because</b> or <b>so</b>.','<b>Doesn’t say</b> = the text doesn’t tell us.'],examples:['How often does he go? → twice a week']},
@@ -412,9 +421,9 @@ const L2=[
  items:[{w:['Our team','won','the match','at the stadium','last Saturday'],end:'.'},{w:['I','ran','5 km','in the park','this morning'],end:'.'},{w:['My brother','watched','the final','at a friend’s house','last night'],end:'.'},{w:['She','swam','20 lengths','at the pool','yesterday'],end:'.'},{w:['We','played','badminton','at the leisure centre','two days ago'],end:'.'}]}
 ];
 const LEARN={1:{
- sport:['<b>football</b> • <b>swimming</b>','<b>running</b> • <b>cycling</b>'],
+ sport:['<b>football</b> • <b>swimming</b> • <b>running</b>','<b>cycling</b> • <b>tennis</b> • <b>yoga</b>'],
  spell:['Look at the picture.','Say the word.','Find the missing letter.'],
- playgo:['<b>play</b> football','<b>go</b> swimming'],
+ playgo:['<b>play</b> football','<b>go</b> swimming','<b>do</b> yoga'],
  can:['I <b>can</b> ✔','I <b>can’t</b> ✘'],
  short:['Yes, I <b>can</b>.','No, I <b>can’t</b>.'],
  right:['can + verb','no to • no -s'],
@@ -428,14 +437,17 @@ const LEARN={1:{
  fix:['Capital letters','<b>.</b> or <b>?</b> at the end'],
  long:['<b>and</b> = more','<b>, but</b> = different']},
 2:{
- sport2:['<b>tennis</b> • <b>badminton</b>','<b>cricket</b> • <b>boxing</b>'],
+ sport2:['<b>tennis</b> • <b>badminton</b> • <b>cricket</b>','<b>karate</b> • <b>gymnastics</b> • <b>golf</b>'],
  pgd:['<b>play</b> tennis','<b>go</b> cycling','<b>do</b> boxing'],
  spell:['Say the word in parts.','Two letters are missing.','They are not together!'],
  adv:['quick → quick<b>ly</b>','good → <b>well</b>'],
  advpos:['after the verb','after the object'],
  advorder:['Who + verb + what + how'],
- because:['<b>because</b> + reason'],
- join:['sentence + <b>because</b> + sentence'],
+ could:['now <b>can</b> • past <b>could</b>','✘ <b>couldn’t</b>'],
+ couldq:['<b>Could</b> you …?','Yes, I could. / No, I couldn’t.'],
+ thennow:['could … , but now … can …'],
+ swords:['<b>coach</b> • <b>team</b> • <b>match</b>','<b>court</b> • <b>won</b> / <b>lost</b>'],
+ sdesc:['<b>healthy</b> • <b>exciting</b>','<b>dangerous</b> • <b>tiring</b> • <b>safe</b>'],
  read:['Read the question.','Find the key word.','<b>Why?</b> → because'],
  advert:['Look for days, times, prices.'],
  correct:['<b>?</b> after a question','capital letters'],
@@ -444,8 +456,8 @@ const LEARN={1:{
  join2:['because • , so • , but'],
  emailorder:['<b>.</b> • <b>?</b> • <b>,</b>']}};
 const BLOCKS={1:[['1','Vocabulary','⚽',['sport','spell','playgo']],['2','can / can’t','💪',['can','short','right']],['3','How well?','👍',['well','wellorder']],['4','Reading','📖',['read','advert']],['5','Capitals and full stops','🔠',['caps','stops','fix']],['6','Sentences and email','✏️',['wo','long','order','write']]],
-2:[['1','Vocabulary','🎾',['sport2','pgd','spell']],['2','Adverbs','🏃',['adv','advpos','advorder']],['3','because','💬',['because','join']],['4','Reading','📖',['read','advert']],['5','Punctuation','❓',['caps2','punct','correct']],['6','Sentences and email','✏️',['wo2','join2','emailorder','write']]]};
-const KEY=l=>'sport-game-v2-e'+l;
+2:[['1','Vocabulary','🎾',['sport2','pgd','swords','sdesc','spell']],['2','Adverbs','🏃',['adv','advpos','advorder']],['3','could / couldn’t','🧒',['could','couldq','thennow']],['4','Reading','📖',['read','advert']],['5','Punctuation','❓',['caps2','punct','correct']],['6','Sentences and email','✏️',['wo2','join2','emailorder','write']]]};
+const KEY=l=>'sport-game-v4-e'+l;
 
 const GAME={1:L1,2:L2};
 const RAG={G:80,A:50};const RN={G:'GREEN',A:'AMBER',R:'RED'};
