@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>Family &amp; Friends – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">👪</span><h1>Family &amp; Friends – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "family-sl", "title": "Family &amp; Friends", "icon": "👪", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "family1", "em": "👂", "title": "Listen: family words", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "family_w1", "say": "Father.", "opts": [["👨", "father"], ["👩", "mother"], ["👧", "daughter"], ["👱‍♀️", "sister"]], "ans": "father"}, {"a": "family_w2", "say": "Mother.", "opts": [["👩", "mother"], ["👦", "son"], ["🧒", "brother"], ["👴", "grandfather"]], "ans": "mother"}, {"a": "family_w3", "say": "Son.", "opts": [["👦", "son"], ["👧", "daughter"], ["👱‍♀️", "sister"], ["👵", "grandmother"]], "ans": "son"}, {"a": "family_w4", "say": "Daughter.", "opts": [["👧", "daughter"], ["🧒", "brother"], ["👴", "grandfather"], ["🤵", "husband"]], "ans": "daughter"}, {"a": "family_w5", "say": "Brother.", "opts": [["🧒", "brother"], ["👱‍♀️", "sister"], ["👵", "grandmother"], ["👰", "wife"]], "ans": "brother"}, {"a": "family_w6", "say": "Sister.", "opts": [["👱‍♀️", "sister"], ["👴", "grandfather"], ["🤵", "husband"], ["👶", "baby"]], "ans": "sister"}, {"a": "family_w7", "say": "Grandfather.", "opts": [["👴", "grandfather"], ["👵", "grandmother"], ["👰", "wife"], ["🧑‍🤝‍🧑", "friend"]], "ans": "grandfather"}, {"a": "family_w8", "say": "Grandmother.", "opts": [["👵", "grandmother"], ["🤵", "husband"], ["👶", "baby"], ["👨", "father"]], "ans": "grandmother"}, {"a": "family_w9", "say": "Husband.", "opts": [["🤵", "husband"], ["👰", "wife"], ["🧑‍🤝‍🧑", "friend"], ["👩", "mother"]], "ans": "husband"}, {"a": "family_w10", "say": "Wife.", "opts": [["👰", "wife"], ["👶", "baby"], ["👨", "father"], ["👦", "son"]], "ans": "wife"}, {"a": "family_w11", "say": "Baby.", "opts": [["👶", "baby"], ["🧑‍🤝‍🧑", "friend"], ["👩", "mother"], ["👧", "daughter"]], "ans": "baby"}, {"a": "family_w12", "say": "Friend.", "opts": [["🧑‍🤝‍🧑", "friend"], ["👨", "father"], ["👦", "son"], ["🧒", "brother"]], "ans": "friend"}]}, {"id": "family2", "em": "🎧", "title": "Listen: my family", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "family_l1", "say": "I've got two children: a son and a daughter.", "ask": "Children?", "opts": [["", "a son and a daughter"], ["", "two sons"], ["", "two daughters"]], "ans": "a son and a daughter", "model": ""}, {"a": "family_l2", "say": "This is my brother. His name is Imran.", "ask": "Who is Imran?", "opts": [["🧒", "her brother"], ["🤵", "her husband"], ["👦", "her son"]], "ans": "her brother", "model": ""}, {"a": "family_l3", "say": "My sister has got three children.", "ask": "How many?", "opts": [["", "three"], ["", "two"], ["", "four"]], "ans": "three", "model": ""}, {"a": "family_l4", "say": "My grandmother is eighty-two. She lives in Romania.", "ask": "Where?", "opts": [["", "Romania"], ["", "Stoke"], ["", "Poland"]], "ans": "Romania", "model": ""}, {"a": "family_l5", "say": "My best friend is Ana. She's kind and funny.", "ask": "Ana is …", "opts": [["", "kind and funny"], ["", "tall and quiet"], ["", "old and tired"]], "ans": "kind and funny", "model": ""}, {"a": "family_l6", "say": "I live with my husband and my mother.", "ask": "Who does she live with?", "opts": [["", "husband and mother"], ["", "husband and sister"], ["", "mother and son"]], "ans": "husband and mother", "model": ""}]}, {"id": "family3", "em": "🗣️", "title": "Say it: family words", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "👨", "model": "Father.", "a": "family_w1"}, {"em": "👩", "model": "Mother.", "a": "family_w2"}, {"em": "👦", "model": "Son.", "a": "family_w3"}, {"em": "👧", "model": "Daughter.", "a": "family_w4"}, {"em": "🧒", "model": "Brother.", "a": "family_w5"}, {"em": "👱‍♀️", "model": "Sister.", "a": "family_w6"}, {"em": "👴", "model": "Grandfather.", "a": "family_w7"}, {"em": "👵", "model": "Grandmother.", "a": "family_w8"}, {"em": "🤵", "model": "Husband.", "a": "family_w9"}, {"em": "👰", "model": "Wife.", "a": "family_w10"}, {"em": "👶", "model": "Baby.", "a": "family_w11"}, {"em": "🧑‍🤝‍🧑", "model": "Friend.", "a": "family_w12"}]}, {"id": "family4", "em": "✏️", "title": "have got · has got · his · her", "type": "gap", "items": [{"s": "I ___ two brothers.", "ans": "have got", "opts": ["have got", "has got", "am"], "a": "family_g1"}, {"s": "She ___ a baby.", "ans": "has got", "opts": ["has got", "have got", "is"], "a": "family_g2"}, {"s": "Imran’s son = ___ son.", "ans": "his", "opts": ["his", "her", "he"], "a": "family_g3"}, {"s": "Maria’s husband = ___ husband.", "ans": "her", "opts": ["her", "his", "she"], "a": "family_g4"}, {"s": "___ you got any children?", "ans": "Have", "opts": ["Have", "Has", "Do"], "a": "family_g5"}, {"s": "He hasn't got ___ sisters.", "ans": "any", "opts": ["any", "some", "a"], "a": "family_g6"}]}, {"id": "family5", "em": "👪", "title": "Talk about your family", "type": "chat", "who": "🙋‍♀️", "instr": "Your classmate asks about your family. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "family_r1", "line": "Have you got any brothers or sisters?", "model": "Yes, I have. I've got one brother and two sisters."}, {"a": "family_r2", "line": "Are you married?", "model": "Yes, I am. / No, I'm not."}, {"a": "family_r3", "line": "Have you got any children?", "model": "Yes, I've got a son. He's six."}, {"a": "family_r4", "line": "Where does your family live?", "model": "My parents live in … . My brother lives in Stoke."}, {"a": "family_r5", "line": "Who is your best friend?", "model": "My best friend is … . She's very kind."}]}, {"id": "family6", "em": "🎤", "title": "My talk: my family", "type": "talk", "card": "Talk about your family.", "points": ["Who is in your family?", "Where do they live?", "Who is your best friend? Why?"], "help": ["I've got … brothers / sisters / children.", "My … lives in … .", "My best friend is … because she is … ."]}, {"id": "family7", "em": "⭐", "title": "Challenge: family photos", "type": "chat", "who": "🧑", "instr": "Your friend shows you family photos. Ask or answer out loud. Then tap 🔊 Check.", "items": [{"a": "family_q1", "line": "Look! This is my family.", "model": "Oh, nice! Who is this?", "hint": "Ask about the photo."}, {"a": "family_q2", "line": "That's my daughter, Lily.", "model": "She’s lovely! How old is she?"}, {"a": "family_q3", "line": "She's nine. And this is my husband.", "model": "What does he do?"}, {"a": "family_q4", "line": "He's a bus driver.", "model": "Have you got any more children?"}, {"a": "family_q5", "line": "Yes, a son. He's fourteen.", "model": "You’ve got a lovely family!"}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "family21", "em": "👂", "title": "Listen: family stories", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "family_L1", "say": "Last summer, we visited my aunt in Poland.", "ask": "Who did they visit?", "opts": [["", "her aunt"], ["", "her uncle"], ["", "her cousin"]], "ans": "her aunt", "model": ""}, {"a": "family_L2", "say": "My cousin got married in June. It was a big wedding.", "ask": "When?", "opts": [["", "in June"], ["", "in July"], ["", "in January"]], "ans": "in June", "model": ""}, {"a": "family_L3", "say": "My parents are older than my husband’s parents.", "ask": "Who is older?", "opts": [["", "her parents"], ["", "her husband's parents"], ["", "the same"]], "ans": "her parents", "model": ""}, {"a": "family_L4", "say": "We usually call my mum on Sundays.", "ask": "How often?", "opts": [["", "every Sunday"], ["", "every day"], ["", "once a month"]], "ans": "every Sunday", "model": ""}, {"a": "family_L5", "say": "My son looks after my daughter after school, because I work until six.", "ask": "Why?", "opts": [["", "Mum works until six."], ["", "Dad is ill."], ["", "The school is closed."]], "ans": "Mum works until six.", "model": ""}]}, {"id": "family22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Last weekend we visited my grandmother.", "a": "family_s1", "prompt": "last weekend · we · visit · my grandmother"}, {"model": "My brother got married in 2019.", "a": "family_s2", "prompt": "my brother · get married · in 2019"}, {"model": "My daughter was born in Stoke.", "a": "family_s3", "prompt": "my daughter · be born · in Stoke"}, {"model": "Yesterday I phoned my mum.", "a": "family_s4", "prompt": "yesterday · I · phone · my mum"}, {"model": "Last summer my cousins came to the UK.", "a": "family_s5", "prompt": "last summer · my cousins · come · to the UK"}, {"model": "We had a party for my son.", "a": "family_s6", "prompt": "we · have · a party · for my son"}]}, {"id": "family23", "em": "✏️", "title": "past questions & comparatives", "type": "gap", "items": [{"s": "___ you visit your family last year?", "ans": "Did", "opts": ["Did", "Do", "Were"], "a": "family_G1"}, {"s": "My sister is ___ than me.", "ans": "older", "opts": ["older", "old", "more old"], "a": "family_G2"}, {"s": "He ___ to Romania last summer.", "ans": "went", "opts": ["went", "goes", "go"], "a": "family_G3"}, {"s": "My brother is the ___ in the family.", "ans": "tallest", "opts": ["tallest", "taller", "most tall"], "a": "family_G4"}, {"s": "We ___ see my parents very often.", "ans": "don't", "opts": ["don't", "doesn't", "not"], "a": "family_G5"}, {"s": "She lives ___ her grandparents.", "ans": "with", "opts": ["with", "at", "for"], "a": "family_G6"}]}, {"id": "family24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Have you got any brothers or sisters?", "a": "family_k1", "prompt": "you · got · brothers or sisters?"}, {"model": "Where does your family live?", "a": "family_k2", "prompt": "your family · live · where?"}, {"model": "Did you visit your family last year?", "a": "family_k3", "prompt": "you · visit · your family · last year?"}, {"model": "How old is your daughter?", "a": "family_k4", "prompt": "your daughter · old · how?"}, {"model": "How often do you see your parents?", "a": "family_k5", "prompt": "often · you · see · your parents · how?"}, {"model": "What does your sister do?", "a": "family_k6", "prompt": "your sister · do · what?"}]}, {"id": "family25", "em": "☕", "title": "Chat about family", "type": "chat", "who": "👩", "instr": "Chat with a friend about family. Answer with details. Then tap 🔊 Check.", "items": [{"a": "family_R1", "line": "Did you see your family last year?", "model": "Yes, I did. I went to … in the summer. It was wonderful."}, {"a": "family_R2", "line": "Who are you closest to in your family?", "model": "I'm closest to my sister, because we talk every day.", "hint": "because …"}, {"a": "family_R3", "line": "Is your family big or small?", "model": "It’s quite big. I’ve got four brothers and lots of cousins."}, {"a": "family_R4", "line": "Do you miss them?", "model": "Yes, I miss my mum a lot. We video call on Sundays."}, {"a": "family_R5", "line": "What do you do together?", "model": "We cook together and we go to the park with the children."}]}, {"id": "family26", "em": "🎤", "title": "My talk: a family member", "type": "talk", "card": "Talk about a person in your family.", "points": ["Who is he / she? Describe him / her.", "What did you do together in the past?", "Why is he / she important to you?"], "help": ["My … is called … . She is … and … .", "When I was a child, we … together.", "She is important to me because … ."]}, {"id": "family27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I agree, because you are never alone. What do you think?", "a": "family_o1", "em": "👨‍👩‍👧‍👦", "prompt": "“Big families are better than small families.”"}, {"model": "I partly agree. It is nice for the children, but the house is small.", "a": "family_o2", "em": "👵", "prompt": "“Grandparents should live with the family.”"}, {"model": "I agree, because they learn to be responsible.", "a": "family_o3", "em": "🧹", "prompt": "“Children should help at home.”"}, {"model": "I agree, because my friends help me here in the UK.", "a": "family_o4", "em": "🧑‍🤝‍🧑", "prompt": "“Friends are as important as family.”"}, {"model": "I agree, because I miss them, especially on special days.", "a": "family_o5", "em": "✈️", "prompt": "“It is hard to live far from your family.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>

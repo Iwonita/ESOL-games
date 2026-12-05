@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1 – Extra listening: Getting to know you</title>
+<style>
+  :root { --green:#2E7D32; --lgreen:#EAF4E4; --blue:#1565C0; --lblue:#E3EEF9; --ink:#222; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Arial, Helvetica, sans-serif; color:var(--ink); background:#fafafa; font-size:19px; line-height:1.45; }
+  header { background:var(--green); color:#fff; padding:18px 16px; }
+  header h1 { margin:0; font-size:24px; }
+  header p { margin:6px 0 0; font-size:16px; }
+  main { max-width:720px; margin:0 auto; padding:12px 14px 40px; }
+  .card { background:#fff; border-radius:14px; padding:16px; margin:16px 0; box-shadow:0 1px 4px rgba(0,0,0,.08); }
+  h2 { margin:0 0 6px; font-size:21px; color:var(--green); }
+  .e2 h2 { color:var(--blue); }
+  .tip { background:#FFF6CC; border-radius:10px; padding:10px 12px; font-size:17px; }
+  audio { width:100%; margin:10px 0; }
+  a.btn { display:inline-block; background:var(--blue); color:#fff; text-decoration:none; padding:12px 16px; border-radius:10px; font-weight:bold; }
+  .q { margin:16px 0 4px; font-weight:bold; }
+  .opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .opts button { font-size:18px; padding:10px 14px; border-radius:10px; border:2px solid #ccc; background:#fff; cursor:pointer; min-width:90px; }
+  .opts button.right { background:var(--lgreen); border-color:var(--green); }
+  .opts button.wrong { background:#FDE2E1; border-color:#C62828; text-decoration:line-through; }
+  .score { font-weight:bold; margin-top:14px; }
+  .lang { color:var(--green); font-weight:bold; }
+</style>
+</head>
+<body>
+<header>
+  <h1>👂 Extra listening – Lesson 1</h1>
+  <p>Getting to know you · Use your phone and earphones 🎧</p>
+</header>
+<main>
+
+<div class="card tip">🎧 Put your earphones in. Listen as many times as you want. Tap the answer. Green = right ✔</div>
+
+<div class="card" id="part1">
+  <h2>1 · Video: Hello, what's your name?</h2>
+  <p>Watch the BBC video.</p>
+  <p><a class="btn" href="https://www.bbc.co.uk/learningenglish/english/features/easy_english_conversations" target="_blank" rel="noopener">▶ Open the video (BBC)</a></p>
+  <p>Find: <b>Hello, what's your name?</b></p>
+  <div class="quiz"></div>
+</div>
+
+<div class="card e2" id="part2">
+  <h2>2 · Leo and Harry</h2>
+  <p>Leo meets Harry at a party. Listen.</p>
+  <audio controls preload="none" src="L1-Listening-2-Leo-and-Harry-normal.mp3"></audio>
+  <p style="font-size:16px">Too fast? <a href="L1-Listening-2-Leo-and-Harry-class-speed.mp3">Slower version</a></p>
+  <div class="quiz"></div>
+</div>
+
+<div class="card" id="part3">
+  <h2>3 · his or her?</h2>
+  <p>No listening. Choose the right word.</p>
+  <div class="quiz"></div>
+</div>
+
+</main>
+<script>
+const QUIZ = {
+  part1: [
+    ["Tim says: \"I'm Tim.\" Tim is …", ["a man", "a woman"], 0],
+    ["\"What's ___ name?\" – \"Her name's Sian.\"", ["his", "her", "their"], 1],
+    ["\"Nice to meet you.\" – \"Nice to meet you ___.\"", ["to", "too", "two"], 1],
+    ["\"What are their names?\" – \"He's Buli. ___ Georgie.\"", ["She's", "He's", "They're"], 0],
+  ],
+  part2: [
+    ["Leo is Ava's …", ["friend", "cousin", "brother"], 1],
+    ["What's his friend's name?", ["Harry", "Henry", "Barry"], 0],
+    ["Where is Harry from?", ["London", "Leeds", "Manchester"], 2],
+    ["Where does Harry live now?", ["London", "Manchester", "Leeds"], 0],
+    ["How does Harry know Ava?", ["He lives with her", "He works with her", "He studies with her"], 1],
+    ["Where is Leo from?", ["Leeds", "London", "Liverpool"], 0],
+    ["What's Leo's job?", ["a teacher", "a writer", "a driver"], 1],
+    ["What does he write?", ["books for children", "songs", "emails"], 0],
+  ],
+  part3: [
+    ["This is Ana. ___ name's Ana.", ["His", "Her"], 1],
+    ["This is Ali. ___ from Iraq.", ["He's", "She's"], 0],
+    ["Ali and Ana are friends. ___ names are Ali and Ana.", ["Their", "They"], 0],
+    ["\"What's ___ name?\" – \"My name's Grace.\"", ["you", "your"], 1],
+    ["Sam is a taxi driver. ___ lives in Stoke.", ["He", "His"], 0],
+  ],
+};
+for (const [id, qs] of Object.entries(QUIZ)) {
+  const box = document.querySelector('#' + id + ' .quiz');
+  let right = 0, done = 0;
+  const score = document.createElement('div'); score.className = 'score';
+  qs.forEach(([q, opts, ans], i) => {
+    const p = document.createElement('div'); p.className = 'q'; p.textContent = (i + 1) + '. ' + q; box.appendChild(p);
+    const row = document.createElement('div'); row.className = 'opts';
+    let answered = false;
+    opts.forEach((o, k) => {
+      const b = document.createElement('button'); b.textContent = o;
+      b.onclick = () => {
+        if (k === ans) {
+          b.classList.add('right');
+          if (!answered) { right++; }
+          if (!row.dataset.done) { row.dataset.done = 1; done++; }
+          score.textContent = `Score: ${right} / ${qs.length}` + (done === qs.length ? (right === qs.length ? ' 🎉 Excellent!' : ' 👍 Good! Listen again?') : '');
+        } else { b.classList.add('wrong'); }
+        answered = true;
+      };
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  });
+  box.appendChild(score);
+}
+</script>
+</body>
+</html>

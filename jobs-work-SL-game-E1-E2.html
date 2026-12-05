@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>Jobs &amp; Work – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">💼</span><h1>Jobs &amp; Work – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "jobs-sl", "title": "Jobs &amp; Work", "icon": "💼", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "jobs1", "em": "👂", "title": "Listen: jobs", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "jobs_w1", "say": "A cook.", "opts": [["🧑‍🍳", "a cook"], ["👩‍⚕️", "a nurse"], ["🧹", "a cleaner"], ["🛒", "a shop assistant"]], "ans": "a cook"}, {"a": "jobs_w2", "say": "A nurse.", "opts": [["👩‍⚕️", "a nurse"], ["🚌", "a bus driver"], ["🧑‍🏫", "a teacher"], ["🔧", "a mechanic"]], "ans": "a nurse"}, {"a": "jobs_w3", "say": "A bus driver.", "opts": [["🚌", "a bus driver"], ["🧹", "a cleaner"], ["🛒", "a shop assistant"], ["📦", "a warehouse worker"]], "ans": "a bus driver"}, {"a": "jobs_w4", "say": "A cleaner.", "opts": [["🧹", "a cleaner"], ["🧑‍🏫", "a teacher"], ["🔧", "a mechanic"], ["💇", "a hairdresser"]], "ans": "a cleaner"}, {"a": "jobs_w5", "say": "A teacher.", "opts": [["🧑‍🏫", "a teacher"], ["🛒", "a shop assistant"], ["📦", "a warehouse worker"], ["🧑‍🌾", "a farmer"]], "ans": "a teacher"}, {"a": "jobs_w6", "say": "A shop assistant.", "opts": [["🛒", "a shop assistant"], ["🔧", "a mechanic"], ["💇", "a hairdresser"], ["👷", "a builder"]], "ans": "a shop assistant"}, {"a": "jobs_w7", "say": "A mechanic.", "opts": [["🔧", "a mechanic"], ["📦", "a warehouse worker"], ["🧑‍🌾", "a farmer"], ["🧓", "a care worker"]], "ans": "a mechanic"}, {"a": "jobs_w8", "say": "A warehouse worker.", "opts": [["📦", "a warehouse worker"], ["💇", "a hairdresser"], ["👷", "a builder"], ["🧑‍🍳", "a cook"]], "ans": "a warehouse worker"}, {"a": "jobs_w9", "say": "A hairdresser.", "opts": [["💇", "a hairdresser"], ["🧑‍🌾", "a farmer"], ["🧓", "a care worker"], ["👩‍⚕️", "a nurse"]], "ans": "a hairdresser"}, {"a": "jobs_w10", "say": "A farmer.", "opts": [["🧑‍🌾", "a farmer"], ["👷", "a builder"], ["🧑‍🍳", "a cook"], ["🚌", "a bus driver"]], "ans": "a farmer"}, {"a": "jobs_w11", "say": "A builder.", "opts": [["👷", "a builder"], ["🧓", "a care worker"], ["👩‍⚕️", "a nurse"], ["🧹", "a cleaner"]], "ans": "a builder"}, {"a": "jobs_w12", "say": "A care worker.", "opts": [["🧓", "a care worker"], ["🧑‍🍳", "a cook"], ["🚌", "a bus driver"], ["🧑‍🏫", "a teacher"]], "ans": "a care worker"}]}, {"id": "jobs2", "em": "🎧", "title": "Listen: where do they work?", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "jobs_l1", "say": "I'm a nurse. I work in a hospital.", "ask": "Where?", "opts": [["🏥", "in a hospital"], ["🏫", "in a school"], ["🏭", "in a factory"]], "ans": "in a hospital", "model": ""}, {"a": "jobs_l2", "say": "She works in a warehouse. She packs boxes.", "ask": "What does she do?", "opts": [["📦", "packs boxes"], ["🚗", "drives a car"], ["🍳", "cooks food"]], "ans": "packs boxes", "model": ""}, {"a": "jobs_l3", "say": "He can drive, but he can’t speak Polish.", "ask": "What can't he do?", "opts": [["🗣️", "speak Polish"], ["🚗", "drive"], ["🏊", "swim"]], "ans": "speak Polish", "model": ""}, {"a": "jobs_l4", "say": "I work from Monday to Friday, nine to five.", "ask": "When?", "opts": [["", "Mon–Fri, 9–5"], ["", "Mon–Fri, 5–9"], ["", "Sat–Sun, 9–5"]], "ans": "Mon–Fri, 9–5", "model": ""}, {"a": "jobs_l5", "say": "The job is twenty hours a week. The pay is thirteen pounds an hour.", "ask": "Pay?", "opts": [["💷", "£13 an hour"], ["💷", "£30 an hour"], ["💷", "£20 an hour"]], "ans": "£13 an hour", "model": ""}, {"a": "jobs_l6", "say": "My brother is a cook in an Indian restaurant in Hanley.", "ask": "His job?", "opts": [["🧑‍🍳", "a cook"], ["🧑‍🏫", "a teacher"], ["🚌", "a bus driver"]], "ans": "a cook", "model": ""}]}, {"id": "jobs3", "em": "🗣️", "title": "Say it: jobs", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "🧑‍🍳", "model": "A cook.", "a": "jobs_w1"}, {"em": "👩‍⚕️", "model": "A nurse.", "a": "jobs_w2"}, {"em": "🚌", "model": "A bus driver.", "a": "jobs_w3"}, {"em": "🧹", "model": "A cleaner.", "a": "jobs_w4"}, {"em": "🧑‍🏫", "model": "A teacher.", "a": "jobs_w5"}, {"em": "🛒", "model": "A shop assistant.", "a": "jobs_w6"}, {"em": "🔧", "model": "A mechanic.", "a": "jobs_w7"}, {"em": "📦", "model": "A warehouse worker.", "a": "jobs_w8"}, {"em": "💇", "model": "A hairdresser.", "a": "jobs_w9"}, {"em": "🧑‍🌾", "model": "A farmer.", "a": "jobs_w10"}, {"em": "👷", "model": "A builder.", "a": "jobs_w11"}, {"em": "🧓", "model": "A care worker.", "a": "jobs_w12"}]}, {"id": "jobs4", "em": "✏️", "title": "a · an · works · can", "type": "gap", "items": [{"s": "I'm ___ nurse.", "ans": "a", "opts": ["a", "an", "the"], "a": "jobs_g1", "em": "👩‍⚕️"}, {"s": "He is ___ electrician.", "ans": "an", "opts": ["a", "an", "–"], "a": "jobs_g2", "em": "💡"}, {"s": "She ___ in a shop.", "ans": "works", "opts": ["works", "work", "working"], "a": "jobs_g3", "em": "🛒"}, {"s": "I ___ drive a car.", "ans": "can", "opts": ["can", "cans", "can to"], "a": "jobs_g4", "em": "🚗"}, {"s": "He can’t ___ English.", "ans": "speak", "opts": ["speak", "speaks", "to speak"], "a": "jobs_g5", "em": "🗣️"}, {"s": "Where ___ you work?", "ans": "do", "opts": ["do", "does", "are"], "a": "jobs_g6", "em": "❓"}]}, {"id": "jobs5", "em": "🏢", "title": "At the Jobcentre", "type": "chat", "who": "🧑‍💼", "instr": "You are at the Jobcentre. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "jobs_r1", "line": "Hello. What job do you want?", "model": "I'd like a job in a shop, please.", "hint": "🛒"}, {"a": "jobs_r2", "line": "What can you do?", "model": "I can use a till and I can speak English and Urdu.", "hint": "till · 2 languages"}, {"a": "jobs_r3", "line": "Can you work at the weekend?", "model": "Yes, I can work on Saturdays.", "hint": "Saturday ✅"}, {"a": "jobs_r4", "line": "How many hours can you work?", "model": "I can work twenty hours a week.", "hint": "20 hours"}, {"a": "jobs_r5", "line": "Have you got a CV?", "model": "No, I haven't. Can you help me, please?", "hint": "CV ❌"}]}, {"id": "jobs6", "em": "🎤", "title": "My talk: work", "type": "talk", "card": "Talk about work.", "points": ["What is your job, or what job would you like?", "Where do you / would you work?", "What can you do? (skills)"], "help": ["I'm a … . / I'd like to be a … .", "I work in a … in … .", "I can … and I can … ."]}, {"id": "jobs7", "em": "⭐", "title": "Challenge: a job interview", "type": "chat", "who": "🧑‍💼", "instr": "You are at a job interview in a café. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "jobs_q1", "line": "Hello, please sit down. What is your name?", "model": "My name is … .", "hint": "Say your name."}, {"a": "jobs_q2", "line": "Where are you from?", "model": "I'm from … . I live in Stoke."}, {"a": "jobs_q3", "line": "What job do you do now?", "model": "I'm a … . / I don't work now."}, {"a": "jobs_q4", "line": "Can you work in the evenings?", "model": "Yes, I can. / No, I can’t, because I look after my children."}, {"a": "jobs_q5", "line": "Why do you want this job?", "model": "Because I like people and I like cooking.", "hint": "because …"}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "jobs21", "em": "👂", "title": "Listen: work and experience", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "jobs_L1", "say": "I worked as a cook for five years in Romania.", "ask": "How long?", "opts": [["", "five years"], ["", "five months"], ["", "fifteen years"]], "ans": "five years", "model": ""}, {"a": "jobs_L2", "say": "I'd like to be a nurse, because I like helping people.", "ask": "Why?", "opts": [["", "She likes helping people."], ["", "The pay is good."], ["", "She likes hospitals."]], "ans": "She likes helping people.", "model": ""}, {"a": "jobs_L3", "say": "The job is part-time: Tuesday, Thursday and Saturday mornings.", "ask": "Which days?", "opts": [["", "Tue, Thu, Sat"], ["", "Mon, Wed, Fri"], ["", "Tue, Thu, Sun"]], "ans": "Tue, Thu, Sat", "model": ""}, {"a": "jobs_L4", "say": "You need a DBS check and a food hygiene certificate.", "ask": "What do you need?", "opts": [["", "a DBS check and a food certificate"], ["", "a driving licence"], ["", "a degree"]], "ans": "a DBS check and a food certificate", "model": ""}, {"a": "jobs_L5", "say": "The minimum wage for adults is twelve pounds seventy-one an hour.", "ask": "Minimum wage?", "opts": [["", "£12.71"], ["", "£11.27"], ["", "£12.17"]], "ans": "£12.71", "model": ""}, {"a": "jobs_L6", "say": "I left my last job because the hours were too long.", "ask": "Why did he leave?", "opts": [["", "The hours were too long."], ["", "The pay was bad."], ["", "He moved house."]], "ans": "The hours were too long.", "model": ""}]}, {"id": "jobs22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "In Poland, I worked as a driver for six years.", "a": "jobs_s1", "prompt": "in Poland · I · work · as a driver · for 6 years"}, {"model": "Last year, she found a job in a warehouse.", "a": "jobs_s2", "prompt": "last year · she · find · a job · in a warehouse"}, {"model": "Yesterday I went to the Jobcentre.", "a": "jobs_s3", "prompt": "yesterday · I · go · to the Jobcentre"}, {"model": "In 2020, he started a new job.", "a": "jobs_s4", "prompt": "in 2020 · he · start · a new job"}, {"model": "Last week I wrote my CV.", "a": "jobs_s5", "prompt": "last week · I · write · my CV"}, {"model": "My mother was a teacher in Eritrea.", "a": "jobs_s6", "prompt": "my mother · be · a teacher · in Eritrea"}]}, {"id": "jobs23", "em": "✏️", "title": "worked · for · would like", "type": "gap", "items": [{"s": "I ___ as a cook in Syria.", "ans": "worked", "opts": ["worked", "work", "working"], "a": "jobs_G1"}, {"s": "I worked there ___ three years.", "ans": "for", "opts": ["for", "since", "ago"], "a": "jobs_G2"}, {"s": "I'd like ___ a nurse.", "ans": "to be", "opts": ["to be", "be", "being"], "a": "jobs_G3"}, {"s": "I ___ like to work in an office.", "ans": "would", "opts": ["would", "will", "am"], "a": "jobs_G4"}, {"s": "She ___ a job last month.", "ans": "found", "opts": ["found", "finds", "find"], "a": "jobs_G5"}, {"s": "I want to work ___ people.", "ans": "with", "opts": ["with", "at", "for"], "a": "jobs_G6"}]}, {"id": "jobs24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Where do you work?", "a": "jobs_k1", "prompt": "you · work · where?"}, {"model": "What's your job?", "a": "jobs_k2", "prompt": "what · your job?"}, {"model": "Can you drive?", "a": "jobs_k3", "prompt": "you · can · drive?"}, {"model": "How long did you work there?", "a": "jobs_k4", "prompt": "how long · you · work · there?"}, {"model": "What job would you like to do?", "a": "jobs_k5", "prompt": "what job · you · like · do?"}, {"model": "When does the job start?", "a": "jobs_k6", "prompt": "when · the job · start?"}]}, {"id": "jobs25", "em": "📞", "title": "Phone about a job", "type": "chat", "who": "👩‍💼", "instr": "You phone about a job advert. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "jobs_R1", "line": "Good morning, Stoke Care Homes. How can I help?", "model": "Hello. I'm calling about the care worker job. Is it still available?", "hint": "care worker job"}, {"a": "jobs_R2", "line": "Yes, it is. Have you got any experience?", "model": "Yes. I looked after old people in my country for two years.", "hint": "2 years"}, {"a": "jobs_R3", "line": "Great. Can you work nights?", "model": "Sorry, I can't work nights, because I've got young children. I can work days.", "hint": "🌙 ❌ · ☀️ ✅"}, {"a": "jobs_R4", "line": "That’s fine. Have you got a DBS check?", "model": "No, I haven't. Can you help me get one?"}, {"a": "jobs_R5", "line": "Yes, we can. Can you come for an interview on Monday at ten?", "model": "Yes, Monday at ten is fine. Thank you very much.", "hint": "Mon 10:00"}]}, {"id": "jobs26", "em": "🎤", "title": "My talk: my work life", "type": "talk", "card": "Talk about your work life.", "points": ["What jobs have you done? Where? How long?", "What job would you like in the UK? Why?", "What do you need to do to get it?"], "help": ["I worked as a … in … for … years.", "I'd like to be a … because … .", "I need to … (improve my English, get a certificate …)."]}, {"id": "jobs27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I don't agree, because you need good English and experience.", "a": "jobs_o1", "em": "🏙️", "prompt": "“It is easy to find a job in Stoke.”"}, {"model": "I agree, because many jobs need a driving licence.", "a": "jobs_o2", "em": "🚗", "prompt": "“Everybody should learn to drive.”"}, {"model": "I agree, because they can take the children to school.", "a": "jobs_o3", "em": "👨‍👧", "prompt": "“Part-time jobs are better for parents.”"}, {"model": "I don't agree. Nice people and good hours are important too.", "a": "jobs_o4", "em": "💷", "prompt": "“Money is the most important thing in a job.”"}, {"model": "I agree, because you get UK experience and a reference.", "a": "jobs_o5", "em": "🤝", "prompt": "“Volunteering helps you find a job.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>

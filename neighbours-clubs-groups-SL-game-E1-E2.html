@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>Neighbours, Clubs &amp; Groups – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">🏘️</span><h1>Neighbours, Clubs &amp; Groups – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "nbrs-sl", "title": "Neighbours, Clubs &amp; Groups", "icon": "🏘️", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "nbrs1", "em": "👂", "title": "Listen: helping words", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "nbrs_w1", "say": "Clean.", "opts": [["🧹", "clean"], ["🛒", "do the shopping"], ["🔊", "noisy"], ["🗑️", "put out the bins"]], "ans": "clean"}, {"a": "nbrs_w2", "say": "Do the shopping.", "opts": [["🛒", "do the shopping"], ["🐕", "walk the dog"], ["🤝", "help"], ["📦", "take in a parcel"]], "ans": "do the shopping"}, {"a": "nbrs_w3", "say": "Walk the dog.", "opts": [["🐕", "walk the dog"], ["🔊", "noisy"], ["🗑️", "put out the bins"], ["🌱", "water the plants"]], "ans": "walk the dog"}, {"a": "nbrs_w4", "say": "Noisy.", "opts": [["🔊", "noisy"], ["🤝", "help"], ["📦", "take in a parcel"], ["🧑‍🍳", "cook"]], "ans": "noisy"}, {"a": "nbrs_w5", "say": "Help.", "opts": [["🤝", "help"], ["🗑️", "put out the bins"], ["🌱", "water the plants"], ["👶", "babysit"]], "ans": "help"}, {"a": "nbrs_w6", "say": "Put out the bins.", "opts": [["🗑️", "put out the bins"], ["📦", "take in a parcel"], ["🧑‍🍳", "cook"], ["🔑", "keep a key"]], "ans": "put out the bins"}, {"a": "nbrs_w7", "say": "Take in a parcel.", "opts": [["📦", "take in a parcel"], ["🌱", "water the plants"], ["👶", "babysit"], ["🏘️", "neighbour"]], "ans": "take in a parcel"}, {"a": "nbrs_w8", "say": "Water the plants.", "opts": [["🌱", "water the plants"], ["🧑‍🍳", "cook"], ["🔑", "keep a key"], ["🧹", "clean"]], "ans": "water the plants"}, {"a": "nbrs_w9", "say": "Cook.", "opts": [["🧑‍🍳", "cook"], ["👶", "babysit"], ["🏘️", "neighbour"], ["🛒", "do the shopping"]], "ans": "cook"}, {"a": "nbrs_w10", "say": "Babysit.", "opts": [["👶", "babysit"], ["🔑", "keep a key"], ["🧹", "clean"], ["🐕", "walk the dog"]], "ans": "babysit"}, {"a": "nbrs_w11", "say": "Keep a key.", "opts": [["🔑", "keep a key"], ["🏘️", "neighbour"], ["🛒", "do the shopping"], ["🔊", "noisy"]], "ans": "keep a key"}, {"a": "nbrs_w12", "say": "Neighbour.", "opts": [["🏘️", "neighbour"], ["🧹", "clean"], ["🐕", "walk the dog"], ["🤝", "help"]], "ans": "neighbour"}]}, {"id": "nbrs2", "em": "🎧", "title": "Listen: good neighbours", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "nbrs_l1", "say": "My neighbour helps me with the shopping.", "ask": "What?", "opts": [["🛒", "the shopping"], ["🧹", "the cleaning"], ["🐕", "the dog"]], "ans": "the shopping", "model": ""}, {"a": "nbrs_l2", "say": "He doesn't help. He's very noisy at night.", "ask": "Problem?", "opts": [["🔊", "noisy at night"], ["🗑️", "bins"], ["🚗", "parking"]], "ans": "noisy at night", "model": ""}, {"a": "nbrs_l3", "say": "Could you take in my parcel, please?", "ask": "She wants …", "opts": [["📦", "help with a parcel"], ["🐕", "help with the dog"], ["🌱", "help with plants"]], "ans": "help with a parcel", "model": ""}, {"a": "nbrs_l4", "say": "The craft club is on Wednesdays at the community centre.", "ask": "When?", "opts": [["", "Wednesdays"], ["", "Tuesdays"], ["", "Saturdays"]], "ans": "Wednesdays", "model": ""}, {"a": "nbrs_l5", "say": "Can you put out my bins on Thursday? I’m away.", "ask": "When?", "opts": [["", "Thursday"], ["", "Tuesday"], ["", "Friday"]], "ans": "Thursday", "model": ""}, {"a": "nbrs_l6", "say": "The coffee morning is free. Everybody is welcome.", "ask": "How much?", "opts": [["", "free"], ["", "£2"], ["", "£5"]], "ans": "free", "model": ""}]}, {"id": "nbrs3", "em": "🗣️", "title": "Say it: helping words", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "🧹", "model": "Clean.", "a": "nbrs_w1"}, {"em": "🛒", "model": "Do the shopping.", "a": "nbrs_w2"}, {"em": "🐕", "model": "Walk the dog.", "a": "nbrs_w3"}, {"em": "🔊", "model": "Noisy.", "a": "nbrs_w4"}, {"em": "🤝", "model": "Help.", "a": "nbrs_w5"}, {"em": "🗑️", "model": "Put out the bins.", "a": "nbrs_w6"}, {"em": "📦", "model": "Take in a parcel.", "a": "nbrs_w7"}, {"em": "🌱", "model": "Water the plants.", "a": "nbrs_w8"}, {"em": "🧑‍🍳", "model": "Cook.", "a": "nbrs_w9"}, {"em": "👶", "model": "Babysit.", "a": "nbrs_w10"}, {"em": "🔑", "model": "Keep a key.", "a": "nbrs_w11"}, {"em": "🏘️", "model": "Neighbour.", "a": "nbrs_w12"}]}, {"id": "nbrs4", "em": "✏️", "title": "helps · doesn't · can · could", "type": "gap", "items": [{"s": "She ___ me with my shopping.", "ans": "helps", "opts": ["helps", "help", "helping"], "a": "nbrs_g1"}, {"s": "He ___ help. He's busy.", "ans": "doesn't", "opts": ["doesn't", "don't", "not"], "a": "nbrs_g2"}, {"s": "___ you water my plants, please?", "ans": "Could", "opts": ["Could", "Do", "Are"], "a": "nbrs_g3"}, {"s": "___ your neighbour friendly?", "ans": "Is", "opts": ["Is", "Does", "Are"], "a": "nbrs_g4"}, {"s": "___ she live next door?", "ans": "Does", "opts": ["Does", "Do", "Is"], "a": "nbrs_g5"}, {"s": "Can you ___ my key?", "ans": "keep", "opts": ["keep", "keeps", "keeping"], "a": "nbrs_g6"}]}, {"id": "nbrs5", "em": "🔑", "title": "Ask your neighbour", "type": "chat", "who": "👵", "instr": "Ask your neighbour for help. Say your line out loud. Then tap 🔊 Check.", "items": [{"a": "nbrs_r1", "line": "Hello! How are you?", "model": "I'm fine, thanks. Could you help me, please?"}, {"a": "nbrs_r2", "line": "Of course. What do you need?", "model": "I'm going away on Friday. Could you water my plants?", "hint": "🌱"}, {"a": "nbrs_r3", "line": "Yes, no problem. How long are you away?", "model": "I'm away for a week.", "hint": "1 week"}, {"a": "nbrs_r4", "line": "Do you want to leave me a key?", "model": "Yes, please. Here's my key.", "hint": "🔑"}, {"a": "nbrs_r5", "line": "Have a nice trip!", "model": "Thank you so much. You are very kind."}]}, {"id": "nbrs6", "em": "🎤", "title": "My talk: my neighbours", "type": "talk", "card": "Talk about your neighbours.", "points": ["Who are your neighbours?", "Are they friendly? Do they help you?", "How do you help them?"], "help": ["My neighbours are … . They live next door.", "They are … . They help me with … .", "I help them with … ."]}, {"id": "nbrs7", "em": "⭐", "title": "Challenge: join a club", "type": "chat", "who": "🧑‍💼", "instr": "You call the community centre about a club. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "nbrs_q1", "line": "Hello, Hanley Community Centre.", "model": "Hello. I'd like to join the English conversation club."}, {"a": "nbrs_q2", "line": "Great. Have you been before?", "model": "No, I haven't."}, {"a": "nbrs_q3", "line": "It's on Mondays at six. Can you come then?", "model": "Yes, I can come on Mondays."}, {"a": "nbrs_q4", "line": "What’s your name, please?", "model": "My name is … ."}, {"a": "nbrs_q5", "line": "Lovely. See you on Monday!", "model": "Thank you. See you on Monday."}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "nbrs21", "em": "👂", "title": "Listen: problems and help", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "nbrs_L1", "say": "Last week, my neighbour helped me when my car broke down.", "ask": "What happened?", "opts": [["", "Her car broke down."], ["", "She was ill."], ["", "She lost her key."]], "ans": "Her car broke down.", "model": ""}, {"a": "nbrs_L2", "say": "I didn't complain, because I didn't want a problem.", "ask": "Why not?", "opts": [["", "She didn't want a problem."], ["", "She was busy."], ["", "It was late."]], "ans": "She didn't want a problem.", "model": ""}, {"a": "nbrs_L3", "say": "The people upstairs play loud music, but they always say sorry.", "ask": "Problem?", "opts": [["", "loud music"], ["", "parking"], ["", "rubbish"]], "ans": "loud music", "model": ""}, {"a": "nbrs_L4", "say": "I volunteer at the food bank on Saturday mornings.", "ask": "Where?", "opts": [["", "the food bank"], ["", "the library"], ["", "the school"]], "ans": "the food bank", "model": ""}, {"a": "nbrs_L5", "say": "You can report rubbish problems to the council online.", "ask": "Report it to …", "opts": [["", "the council"], ["", "the police"], ["", "the landlord"]], "ans": "the council", "model": ""}]}, {"id": "nbrs22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Last week my neighbour helped me.", "a": "nbrs_s1", "prompt": "last week · my neighbour · help · me"}, {"model": "Yesterday I took in a parcel.", "a": "nbrs_s2", "prompt": "yesterday · I · take in · a parcel"}, {"model": "My neighbour didn't help me.", "a": "nbrs_s3", "prompt": "my neighbour · not help · me"}, {"model": "Last month I joined a club.", "a": "nbrs_s4", "prompt": "last month · I · join · a club"}, {"model": "We met at the community centre.", "a": "nbrs_s5", "prompt": "we · meet · at the community centre"}, {"model": "I made a cake for my neighbour.", "a": "nbrs_s6", "prompt": "I · make · a cake · for my neighbour"}]}, {"id": "nbrs23", "em": "✏️", "title": "past · and · but · because", "type": "gap", "items": [{"s": "She helped me ___ she is kind.", "ans": "because", "opts": ["because", "but", "and"], "a": "nbrs_G1"}, {"s": "He is friendly ___ he is very noisy.", "ans": "but", "opts": ["but", "because", "so"], "a": "nbrs_G2"}, {"s": "I ___ a club last year.", "ans": "joined", "opts": ["joined", "join", "joins"], "a": "nbrs_G3"}, {"s": "They ___ help me. (not)", "ans": "didn't", "opts": ["didn't", "don't", "not"], "a": "nbrs_G4"}, {"s": "I took in her parcel ___ watered her plants.", "ans": "and", "opts": ["and", "but", "because"], "a": "nbrs_G5"}, {"s": "Would you mind ___ my dog?", "ans": "walking", "opts": ["walking", "walk", "to walk"], "a": "nbrs_G6"}]}, {"id": "nbrs24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Are your neighbours friendly?", "a": "nbrs_k1", "prompt": "your neighbours · friendly?"}, {"model": "Could you help me, please?", "a": "nbrs_k2", "prompt": "you · could · help me · please?"}, {"model": "Did she help you last week?", "a": "nbrs_k3", "prompt": "she · help · you · last week?"}, {"model": "When is the club?", "a": "nbrs_k4", "prompt": "the club · when?"}, {"model": "How much does it cost?", "a": "nbrs_k5", "prompt": "how much · it · cost?"}, {"model": "How do you help your neighbours?", "a": "nbrs_k6", "prompt": "you · help · your neighbours · how?"}]}, {"id": "nbrs25", "em": "🔊", "title": "A noisy neighbour", "type": "chat", "who": "🧑", "instr": "Your neighbour is noisy at night. Talk to him politely. Then tap 🔊 Check.", "items": [{"a": "nbrs_R1", "line": "Oh, hi. Is everything OK?", "model": "Hi. Sorry to bother you, but your music was very loud last night."}, {"a": "nbrs_R2", "line": "Oh, I’m sorry! Was it late?", "model": "Yes, it was after midnight, and my children couldn’t sleep."}, {"a": "nbrs_R3", "line": "I didn’t know. I’ll turn it down.", "model": "Thank you. I really appreciate it."}, {"a": "nbrs_R4", "line": "Shall I give you my number, if it happens again?", "model": "Yes, that's a good idea."}, {"a": "nbrs_R5", "line": "Sorry again!", "model": "That's OK. Have a nice evening."}]}, {"id": "nbrs26", "em": "🎤", "title": "My talk: community", "type": "talk", "card": "Talk about your community.", "points": ["Describe a good neighbour you had.", "Tell me about a time someone helped you.", "How can people help their community?"], "help": ["A good neighbour I had was … . She … .", "Once, my … helped me when … .", "People can … because … ."]}, {"id": "nbrs27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I agree, because we all need help sometimes. What do you think?", "a": "nbrs_o1", "em": "🤝", "prompt": "“Neighbours should help each other.”"}, {"model": "I don't agree, because you help people and learn new things.", "a": "nbrs_o2", "em": "🙋", "prompt": "“Volunteering is a waste of time.”"}, {"model": "I don't agree. You should talk to the neighbour first.", "a": "nbrs_o3", "em": "🏛️", "prompt": "“It is better to complain to the council than to the neighbour.”"}, {"model": "I agree, because you make friends and practise English.", "a": "nbrs_o4", "em": "🎨", "prompt": "“Clubs help new people feel at home.”"}, {"model": "I partly agree. In cities people are busy, but my neighbours are friendly.", "a": "nbrs_o5", "em": "🏘️", "prompt": "“People don’t know their neighbours any more.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>

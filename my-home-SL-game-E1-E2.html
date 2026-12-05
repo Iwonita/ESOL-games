@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>My Home – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">🏠</span><h1>My Home – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "home-sl", "title": "My Home", "icon": "🏠", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "home1", "em": "👂", "title": "Listen: rooms and furniture", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "home_w1", "say": "A bed.", "opts": [["🛏️", "a bed"], ["🛋️", "a sofa"], ["🛁", "a bath"], ["🧊", "a fridge"]], "ans": "a bed"}, {"a": "home_w2", "say": "A sofa.", "opts": [["🛋️", "a sofa"], ["🚿", "a shower"], ["🍳", "a cooker"], ["🪑", "a chair"]], "ans": "a sofa"}, {"a": "home_w3", "say": "A shower.", "opts": [["🚿", "a shower"], ["🛁", "a bath"], ["🧊", "a fridge"], ["🚪", "a door"]], "ans": "a shower"}, {"a": "home_w4", "say": "A bath.", "opts": [["🛁", "a bath"], ["🍳", "a cooker"], ["🪑", "a chair"], ["🪟", "a window"]], "ans": "a bath"}, {"a": "home_w5", "say": "A cooker.", "opts": [["🍳", "a cooker"], ["🧊", "a fridge"], ["🚪", "a door"], ["📺", "a TV"]], "ans": "a cooker"}, {"a": "home_w6", "say": "A fridge.", "opts": [["🧊", "a fridge"], ["🪑", "a chair"], ["🪟", "a window"], ["🧺", "a washing machine"]], "ans": "a fridge"}, {"a": "home_w7", "say": "A chair.", "opts": [["🪑", "a chair"], ["🚪", "a door"], ["📺", "a TV"], ["🪴", "a garden"]], "ans": "a chair"}, {"a": "home_w8", "say": "A door.", "opts": [["🚪", "a door"], ["🪟", "a window"], ["🧺", "a washing machine"], ["🛏️", "a bed"]], "ans": "a door"}, {"a": "home_w9", "say": "A window.", "opts": [["🪟", "a window"], ["📺", "a TV"], ["🪴", "a garden"], ["🛋️", "a sofa"]], "ans": "a window"}, {"a": "home_w10", "say": "A TV.", "opts": [["📺", "a TV"], ["🧺", "a washing machine"], ["🛏️", "a bed"], ["🚿", "a shower"]], "ans": "a TV"}, {"a": "home_w11", "say": "A washing machine.", "opts": [["🧺", "a washing machine"], ["🪴", "a garden"], ["🛋️", "a sofa"], ["🛁", "a bath"]], "ans": "a washing machine"}, {"a": "home_w12", "say": "A garden.", "opts": [["🪴", "a garden"], ["🛏️", "a bed"], ["🚿", "a shower"], ["🍳", "a cooker"]], "ans": "a garden"}]}, {"id": "home2", "em": "🎧", "title": "Listen: my home", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "home_l1", "say": "I live in a flat. It has got two bedrooms.", "ask": "How many bedrooms?", "opts": [["", "two"], ["", "three"], ["", "one"]], "ans": "two", "model": ""}, {"a": "home_l2", "say": "There's a big garden behind the house.", "ask": "Where is the garden?", "opts": [["", "behind the house"], ["", "in front of the house"], ["", "next to the house"]], "ans": "behind the house", "model": ""}, {"a": "home_l3", "say": "The washing machine is in the kitchen.", "ask": "Where?", "opts": [["🍳", "in the kitchen"], ["🛁", "in the bathroom"], ["🛋️", "in the living room"]], "ans": "in the kitchen", "model": ""}, {"a": "home_l4", "say": "There isn't a bath, but there's a shower.", "ask": "What is there?", "opts": [["🚿", "a shower"], ["🛁", "a bath"], ["🛁🚿", "a bath and a shower"]], "ans": "a shower", "model": ""}, {"a": "home_l5", "say": "My favourite room is the living room, because it is warm.", "ask": "Why?", "opts": [["", "It is warm."], ["", "It is big."], ["", "It is quiet."]], "ans": "It is warm.", "model": ""}, {"a": "home_l6", "say": "The heating is broken. It is very cold.", "ask": "What's the problem?", "opts": [["🔥", "the heating"], ["🚿", "the shower"], ["🪟", "the window"]], "ans": "the heating", "model": ""}]}, {"id": "home3", "em": "🗣️", "title": "Say it: home words", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "🛏️", "model": "A bed.", "a": "home_w1"}, {"em": "🛋️", "model": "A sofa.", "a": "home_w2"}, {"em": "🚿", "model": "A shower.", "a": "home_w3"}, {"em": "🛁", "model": "A bath.", "a": "home_w4"}, {"em": "🍳", "model": "A cooker.", "a": "home_w5"}, {"em": "🧊", "model": "A fridge.", "a": "home_w6"}, {"em": "🪑", "model": "A chair.", "a": "home_w7"}, {"em": "🚪", "model": "A door.", "a": "home_w8"}, {"em": "🪟", "model": "A window.", "a": "home_w9"}, {"em": "📺", "model": "A TV.", "a": "home_w10"}, {"em": "🧺", "model": "A washing machine.", "a": "home_w11"}, {"em": "🪴", "model": "A garden.", "a": "home_w12"}]}, {"id": "home4", "em": "✏️", "title": "there is · there are · in · on · under", "type": "gap", "items": [{"s": "___ two bedrooms.", "ans": "There are", "opts": ["There are", "There is", "It is"], "a": "home_g1"}, {"s": "___ a big kitchen.", "ans": "There is", "opts": ["There is", "There are", "They are"], "a": "home_g2"}, {"s": "The cat is ___ the bed. 🐈⬇️", "ans": "under", "opts": ["under", "on", "in"], "a": "home_g3"}, {"s": "The TV is ___ the living room.", "ans": "in", "opts": ["in", "on", "at"], "a": "home_g4"}, {"s": "The lamp is ___ the table.", "ans": "on", "opts": ["on", "in", "under"], "a": "home_g5"}, {"s": "Is ___ a garden?", "ans": "there", "opts": ["there", "it", "they"], "a": "home_g6"}]}, {"id": "home5", "em": "🔧", "title": "Call the landlord", "type": "chat", "who": "🧑‍💼", "instr": "Something is broken in your flat. Call the landlord. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "home_r1", "line": "Hello, Stoke Homes. How can I help?", "model": "Hello. The heating in my flat is broken.", "hint": "🔥❌"}, {"a": "home_r2", "line": "Oh dear. What is your address?", "model": "It's flat 4, … Road.", "hint": "your address"}, {"a": "home_r3", "line": "When did it stop working?", "model": "Yesterday evening. It’s very cold."}, {"a": "home_r4", "line": "Can someone come tomorrow morning?", "model": "Yes, tomorrow morning is fine. I’m at home."}, {"a": "home_r5", "line": "OK, a plumber will come at nine.", "model": "Thank you very much. Bye."}]}, {"id": "home6", "em": "🎤", "title": "My talk: my home", "type": "talk", "card": "Talk about your home.", "points": ["Do you live in a house or a flat?", "What rooms are there?", "What is your favourite room? Why?"], "help": ["I live in a … in … .", "There is a … and there are … bedrooms.", "My favourite room is the … because … ."]}, {"id": "home7", "em": "⭐", "title": "Challenge: rent a flat", "type": "chat", "who": "🧑‍💼", "instr": "You are at an estate agent. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "home_q1", "line": "Hello. What are you looking for?", "model": "I'm looking for a flat with two bedrooms.", "hint": "2 🛏️"}, {"a": "home_q2", "line": "Where would you like to live?", "model": "I'd like to live near the city centre."}, {"a": "home_q3", "line": "How much can you pay?", "model": "I can pay about six hundred pounds a month.", "hint": "£600"}, {"a": "home_q4", "line": "Do you need a garden?", "model": "Yes, please. I've got two children."}, {"a": "home_q5", "line": "We have a flat on Leek Road. Would you like to see it?", "model": "Yes, please. When can I see it?"}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "home21", "em": "👂", "title": "Listen: moving house", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "home_L1", "say": "We moved to this house in March. It is bigger than our old flat.", "ask": "The house is …", "opts": [["", "bigger"], ["", "smaller"], ["", "older"]], "ans": "bigger", "model": ""}, {"a": "home_L2", "say": "The rent is seven hundred and fifty pounds a month, and bills are extra.", "ask": "Rent?", "opts": [["", "£750"], ["", "£570"], ["", "£715"]], "ans": "£750", "model": ""}, {"a": "home_L3", "say": "The flat was nice, but it was too far from the children's school.", "ask": "Problem?", "opts": [["", "far from school"], ["", "too expensive"], ["", "too small"]], "ans": "far from school", "model": ""}, {"a": "home_L4", "say": "You need to pay a deposit before you move in.", "ask": "Before moving in, pay …", "opts": [["", "a deposit"], ["", "the bills"], ["", "the council"]], "ans": "a deposit", "model": ""}, {"a": "home_L5", "say": "There's damp in the bathroom. The landlord said he would fix it last week.", "ask": "Problem?", "opts": [["", "damp in the bathroom"], ["", "no heating"], ["", "broken window"]], "ans": "damp in the bathroom", "model": ""}]}, {"id": "home22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Last year we moved to a new flat.", "a": "home_s1", "prompt": "last year · we · move · to a new flat"}, {"model": "Yesterday the shower broke.", "a": "home_s2", "prompt": "yesterday · the shower · break"}, {"model": "The landlord fixed the window.", "a": "home_s3", "prompt": "the landlord · fix · the window"}, {"model": "In my country, I lived in a big house.", "a": "home_s4", "prompt": "in my country · I · live · in a big house"}, {"model": "We bought a new sofa.", "a": "home_s5", "prompt": "we · buy · a new sofa"}, {"model": "Last week I cleaned the whole flat.", "a": "home_s6", "prompt": "last week · I · clean · the whole flat"}]}, {"id": "home23", "em": "✏️", "title": "comparatives & problems", "type": "gap", "items": [{"s": "My new flat is ___ than my old one.", "ans": "bigger", "opts": ["bigger", "more big", "biggest"], "a": "home_G1"}, {"s": "It’s the ___ room in the house.", "ans": "warmest", "opts": ["warmest", "warmer", "most warm"], "a": "home_G2"}, {"s": "The window is ___. Can you fix it?", "ans": "broken", "opts": ["broken", "break", "breaking"], "a": "home_G3"}, {"s": "I ___ in this flat for two years.", "ans": "have lived", "opts": ["have lived", "live", "am living"], "a": "home_G4"}, {"s": "The kitchen is too ___. We can’t all sit down.", "ans": "small", "opts": ["small", "smaller", "big"], "a": "home_G5"}, {"s": "Is the rent ___ bills?", "ans": "including", "opts": ["including", "include", "included"], "a": "home_G6"}]}, {"id": "home24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Is there a garden?", "a": "home_k1", "prompt": "there · a garden?"}, {"model": "How much is the rent?", "a": "home_k2", "prompt": "the rent · how much?"}, {"model": "How many bedrooms are there?", "a": "home_k3", "prompt": "bedrooms · how many · there?"}, {"model": "Are the bills included?", "a": "home_k4", "prompt": "the bills · included?"}, {"model": "When can I see the flat?", "a": "home_k5", "prompt": "I · can · see · the flat · when?"}, {"model": "Do you like your home?", "a": "home_k6", "prompt": "you · like · your home?"}]}, {"id": "home25", "em": "🏠", "title": "Report a problem", "type": "chat", "who": "👩‍💼", "instr": "You phone your housing officer about damp in your flat. Answer with details. Then tap 🔊 Check.", "items": [{"a": "home_R1", "line": "Hello, Housing Office. How can I help?", "model": "Hello. I'm calling about damp in my flat. It's getting worse."}, {"a": "home_R2", "line": "I’m sorry to hear that. Where is the damp?", "model": "It's in the bathroom and in my son's bedroom."}, {"a": "home_R3", "line": "How long has it been there?", "model": "It's been there for about two months.", "hint": "2 months"}, {"a": "home_R4", "line": "Is it affecting your health?", "model": "Yes. My son has a bad cough, and the doctor says it's because of the damp."}, {"a": "home_R5", "line": "We’ll send someone on Thursday.", "model": "Thank you. What time will they come?"}]}, {"id": "home26", "em": "🎤", "title": "My talk: then and now", "type": "talk", "card": "Talk about your homes.", "points": ["Describe your home in your country.", "Describe your home now. How is it different?", "What is your dream home? Why?"], "help": ["In my country, I lived in a … with … .", "Now I live in a … . It is smaller / bigger than … .", "My dream home is … because … ."]}, {"id": "home27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I agree, because you have a garden for the children. What do you think?", "a": "home_o1", "em": "🏠", "prompt": "“A house is better than a flat.”"}, {"model": "I agree, because it is half of my money.", "a": "home_o2", "em": "💷", "prompt": "“Rent in the UK is too expensive.”"}, {"model": "I agree, because problems like no heating are dangerous.", "a": "home_o3", "em": "🔧", "prompt": "“Landlords should fix problems in 24 hours.”"}, {"model": "I don't agree, because it is noisy. I like quiet places.", "a": "home_o4", "em": "🏙️", "prompt": "“It is better to live in the city centre.”"}, {"model": "I agree, because it is fair.", "a": "home_o5", "em": "🧹", "prompt": "“Everyone should help with housework.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>

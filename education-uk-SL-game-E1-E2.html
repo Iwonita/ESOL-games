@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>Education in the UK – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">🎓</span><h1>Education in the UK – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "edu-sl", "title": "Education in the UK", "icon": "🎓", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "edu1", "em": "👂", "title": "Listen: school words", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "edu_w1", "say": "Nursery.", "opts": [["🧸", "nursery"], ["🏫", "primary school"], ["🎓", "university"], ["📚", "homework"]], "ans": "nursery"}, {"a": "edu_w2", "say": "Primary school.", "opts": [["🏫", "primary school"], ["🎒", "secondary school"], ["🧑‍🏫", "teacher"], ["👕", "uniform"]], "ans": "primary school"}, {"a": "edu_w3", "say": "Secondary school.", "opts": [["🎒", "secondary school"], ["🎓", "university"], ["📚", "homework"], ["📝", "exam"]], "ans": "secondary school"}, {"a": "edu_w4", "say": "University.", "opts": [["🎓", "university"], ["🧑‍🏫", "teacher"], ["👕", "uniform"], ["🧮", "maths"]], "ans": "university"}, {"a": "edu_w5", "say": "Teacher.", "opts": [["🧑‍🏫", "teacher"], ["📚", "homework"], ["📝", "exam"], ["🔬", "science"]], "ans": "teacher"}, {"a": "edu_w6", "say": "Homework.", "opts": [["📚", "homework"], ["👕", "uniform"], ["🧮", "maths"], ["🍽️", "school dinner"]], "ans": "homework"}, {"a": "edu_w7", "say": "Uniform.", "opts": [["👕", "uniform"], ["📝", "exam"], ["🔬", "science"], ["🏛️", "college"]], "ans": "uniform"}, {"a": "edu_w8", "say": "Exam.", "opts": [["📝", "exam"], ["🧮", "maths"], ["🍽️", "school dinner"], ["🧸", "nursery"]], "ans": "exam"}, {"a": "edu_w9", "say": "Maths.", "opts": [["🧮", "maths"], ["🔬", "science"], ["🏛️", "college"], ["🏫", "primary school"]], "ans": "maths"}, {"a": "edu_w10", "say": "Science.", "opts": [["🔬", "science"], ["🍽️", "school dinner"], ["🧸", "nursery"], ["🎒", "secondary school"]], "ans": "science"}, {"a": "edu_w11", "say": "School dinner.", "opts": [["🍽️", "school dinner"], ["🏛️", "college"], ["🏫", "primary school"], ["🎓", "university"]], "ans": "school dinner"}, {"a": "edu_w12", "say": "College.", "opts": [["🏛️", "college"], ["🧸", "nursery"], ["🎒", "secondary school"], ["🧑‍🏫", "teacher"]], "ans": "college"}]}, {"id": "edu2", "em": "🎧", "title": "Listen: school in the UK", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "edu_l1", "say": "In the UK, children start primary school at four or five.", "ask": "Start at …", "opts": [["", "4 or 5"], ["", "6 or 7"], ["", "3"]], "ans": "4 or 5", "model": ""}, {"a": "edu_l2", "say": "Secondary school is from eleven to sixteen.", "ask": "Secondary school?", "opts": [["", "11–16"], ["", "5–11"], ["", "16–18"]], "ans": "11–16", "model": ""}, {"a": "edu_l3", "say": "My son wears a blue uniform.", "ask": "Uniform?", "opts": [["👕", "blue"], ["👕", "green"], ["👕", "black"]], "ans": "blue", "model": ""}, {"a": "edu_l4", "say": "School starts at quarter to nine and finishes at quarter past three.", "ask": "Finishes at …", "opts": [["", "3:15"], ["", "3:45"], ["", "2:15"]], "ans": "3:15", "model": ""}, {"a": "edu_l5", "say": "My daughter loves maths, but she hates PE.", "ask": "She loves …", "opts": [["🧮", "maths"], ["🏃", "PE"], ["🔬", "science"]], "ans": "maths", "model": ""}, {"a": "edu_l6", "say": "School is free, and young children get free school dinners.", "ask": "School is …", "opts": [["", "free"], ["", "£10 a week"], ["", "£100 a year"]], "ans": "free", "model": ""}]}, {"id": "edu3", "em": "🗣️", "title": "Say it: school words", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "🧸", "model": "Nursery.", "a": "edu_w1"}, {"em": "🏫", "model": "Primary school.", "a": "edu_w2"}, {"em": "🎒", "model": "Secondary school.", "a": "edu_w3"}, {"em": "🎓", "model": "University.", "a": "edu_w4"}, {"em": "🧑‍🏫", "model": "Teacher.", "a": "edu_w5"}, {"em": "📚", "model": "Homework.", "a": "edu_w6"}, {"em": "👕", "model": "Uniform.", "a": "edu_w7"}, {"em": "📝", "model": "Exam.", "a": "edu_w8"}, {"em": "🧮", "model": "Maths.", "a": "edu_w9"}, {"em": "🔬", "model": "Science.", "a": "edu_w10"}, {"em": "🍽️", "model": "School dinner.", "a": "edu_w11"}, {"em": "🏛️", "model": "College.", "a": "edu_w12"}]}, {"id": "edu4", "em": "✏️", "title": "at · in · goes · wears", "type": "gap", "items": [{"s": "My son ___ to primary school.", "ans": "goes", "opts": ["goes", "go", "going"], "a": "edu_g1"}, {"s": "She ___ a uniform.", "ans": "wears", "opts": ["wears", "wear", "is wear"], "a": "edu_g2"}, {"s": "School starts ___ 8:45.", "ans": "at", "opts": ["at", "on", "in"], "a": "edu_g3"}, {"s": "He is ___ Year 3.", "ans": "in", "opts": ["in", "at", "on"], "a": "edu_g4"}, {"s": "My daughter ___ homework every day.", "ans": "does", "opts": ["does", "makes", "do"], "a": "edu_g5"}, {"s": "Children ___ go to school. It’s the law.", "ans": "must", "opts": ["must", "mustn’t", "can’t"], "a": "edu_g6"}]}, {"id": "edu5", "em": "🏫", "title": "Phone the school", "type": "chat", "who": "👩‍💼", "instr": "Your child is ill. Phone the school. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "edu_r1", "line": "Good morning, Park Primary School.", "model": "Hello. My son is ill today. He can't come to school."}, {"a": "edu_r2", "line": "I'm sorry. What's his name?", "model": "His name is … .", "hint": "your child"}, {"a": "edu_r3", "line": "And which class is he in?", "model": "He's in Year 2, Mrs Smith's class.", "hint": "Year 2"}, {"a": "edu_r4", "line": "What's the matter with him?", "model": "He's got a temperature.", "hint": "🌡️"}, {"a": "edu_r5", "line": "Thank you. I hope he feels better soon.", "model": "Thank you. Goodbye."}]}, {"id": "edu6", "em": "🎤", "title": "My talk: school", "type": "talk", "card": "Talk about school.", "points": ["Where did you go to school?", "What subjects did you like?", "Do your children go to school? Where?"], "help": ["I went to school in … .", "I liked … . I didn’t like … .", "My son / daughter goes to … ."]}, {"id": "edu7", "em": "⭐", "title": "Challenge: enrol at college", "type": "chat", "who": "🧑‍💼", "instr": "You want to do a course at college. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "edu_q1", "line": "Hello. Which course are you interested in?", "model": "I'm interested in the English course."}, {"a": "edu_q2", "line": "Have you studied English before?", "model": "Yes, a little, in my country."}, {"a": "edu_q3", "line": "Can you come in the mornings or evenings?", "model": "I can come in the mornings, when my children are at school."}, {"a": "edu_q4", "line": "Have you got any ID?", "model": "Yes, here is my passport.", "hint": "🛂"}, {"a": "edu_q5", "line": "Great. The course starts in September.", "model": "Thank you very much."}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "edu21", "em": "👂", "title": "Listen: education stories", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "edu_L1", "say": "I left school at sixteen and started work in a factory.", "ask": "He left school at …", "opts": [["", "16"], ["", "18"], ["", "14"]], "ans": "16", "model": ""}, {"a": "edu_L2", "say": "At the parents' evening, the teacher said my son needs to read more.", "ask": "What does he need?", "opts": [["", "to read more"], ["", "to sleep more"], ["", "to do more sport"]], "ans": "to read more", "model": ""}, {"a": "edu_L3", "say": "I'd like to study nursing at college next year.", "ask": "What?", "opts": [["", "nursing"], ["", "cooking"], ["", "IT"]], "ans": "nursing", "model": ""}, {"a": "edu_L4", "say": "In my country, school was not free, so my brother stopped at twelve.", "ask": "Why did he stop?", "opts": [["", "School was not free."], ["", "He was ill."], ["", "He moved."]], "ans": "School was not free.", "model": ""}, {"a": "edu_L5", "say": "If your child is absent, you must phone the school before nine.", "ask": "Phone before …", "opts": [["", "9:00"], ["", "10:00"], ["", "8:00"]], "ans": "9:00", "model": ""}]}, {"id": "edu22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "I went to school in my village.", "a": "edu_s1", "prompt": "I · go · to school · in my village"}, {"model": "I left school at fifteen.", "a": "edu_s2", "prompt": "I · leave · school · at 15"}, {"model": "My favourite subject was maths.", "a": "edu_s3", "prompt": "my favourite subject · be · maths"}, {"model": "Last week I went to parents' evening.", "a": "edu_s4", "prompt": "last week · I · go · to parents’ evening"}, {"model": "My teachers were strict.", "a": "edu_s5", "prompt": "my teachers · be · strict"}, {"model": "I studied English for two years.", "a": "edu_s6", "prompt": "I · study · English · for two years"}]}, {"id": "edu23", "em": "✏️", "title": "must · have to · would like to", "type": "gap", "items": [{"s": "Children ___ go to school from five to sixteen.", "ans": "have to", "opts": ["have to", "has to", "must to"], "a": "edu_G1"}, {"s": "You ___ take children on holiday in term time.", "ans": "shouldn't", "opts": ["shouldn't", "should", "must"], "a": "edu_G2"}, {"s": "I'd like ___ a nursing course.", "ans": "to do", "opts": ["to do", "do", "doing"], "a": "edu_G3"}, {"s": "When I was young, I ___ walk to school.", "ans": "had to", "opts": ["had to", "have to", "must"], "a": "edu_G4"}, {"s": "My son is good ___ maths.", "ans": "at", "opts": ["at", "in", "on"], "a": "edu_G5"}, {"s": "She's been at this school ___ 2023.", "ans": "since", "opts": ["since", "for", "from"], "a": "edu_G6"}]}, {"id": "edu24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Where did you go to school?", "a": "edu_k1", "prompt": "you · go · to school · where?"}, {"model": "Which year is your son in?", "a": "edu_k2", "prompt": "your son · in · which year?"}, {"model": "When does the course start?", "a": "edu_k3", "prompt": "the course · start · when?"}, {"model": "How much does it cost?", "a": "edu_k4", "prompt": "it · cost · how much?"}, {"model": "What would you like to study?", "a": "edu_k5", "prompt": "you · like · study · what?"}, {"model": "Does he do homework every day?", "a": "edu_k6", "prompt": "he · do · homework · every day?"}]}, {"id": "edu25", "em": "👩‍🏫", "title": "Parents' evening", "type": "chat", "who": "🧑‍🏫", "instr": "You are at parents' evening. Talk to your child's teacher. Then tap 🔊 Check.", "items": [{"a": "edu_R1", "line": "Hello! Thank you for coming. Lily is doing very well.", "model": "That's great to hear. How is her reading?"}, {"a": "edu_R2", "line": "Her reading is good, but she needs to practise maths.", "model": "How can I help her at home?"}, {"a": "edu_R3", "line": "You can play number games and do ten minutes a day.", "model": "OK, we'll do that. Is she happy at school?"}, {"a": "edu_R4", "line": "Yes, she has lots of friends.", "model": "Does she talk in class? At home she is quiet."}, {"a": "edu_R5", "line": "She is shy, but she is getting more confident.", "model": "Thank you very much for your help."}]}, {"id": "edu26", "em": "🎤", "title": "My talk: education", "type": "talk", "card": "Talk about education.", "points": ["Describe your school in your country.", "How is school in the UK different?", "What would you like to study in the future? Why?"], "help": ["My school was … . We had to … .", "In the UK, children … , but in my country … .", "I'd like to study … because … ."]}, {"id": "edu27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I agree, because all children look the same. What do you think?", "a": "edu_o1", "em": "👕", "prompt": "“School uniforms are a good idea.”"}, {"model": "I don't agree. Ten minutes a day is good for them.", "a": "edu_o2", "em": "📚", "prompt": "“Children get too much homework.”"}, {"model": "I agree, because I am learning English now!", "a": "edu_o3", "em": "🎓", "prompt": "“It is never too late to learn.”"}, {"model": "I agree, because everyone should have a chance.", "a": "edu_o4", "em": "🏛️", "prompt": "“University should be free.”"}, {"model": "I agree, but it is hard when the homework is in English.", "a": "edu_o5", "em": "👨‍👧", "prompt": "“Parents should help with homework.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>

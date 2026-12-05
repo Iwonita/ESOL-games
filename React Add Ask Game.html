@@ -1,0 +1,166 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>React Add Ask Game</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+<style>
+/* Layout: projected classroom board – round tabs, a grid of numbered cards, a two-team scoreboard; a card opens as a full overlay with the sentence, the three help boxes and the point buttons. Single light look on purpose (projector). */
+:root{
+  --bg:#F3F5EE; --paper:#FFFFFF; --ink:#1E2A1B; --soft:#5B6656; --line:#D9DFD0;
+  --acorn:#2F6B1F; --acorn-t:#E3EEDB;
+  --react:#2E7D32; --react-t:#E3F3DD; --add:#A86E08; --add-t:#FCEFD2; --ask:#7A3FB0; --ask-t:#F1E8FA;
+  --teamA:#1F5FA8; --teamA-t:#E3EEFA; --teamB:#C2410C; --teamB-t:#FDE8DC;
+  --display:"Lexend", "Segoe UI", system-ui, sans-serif; --body:"Atkinson Hyperlegible", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-block:18px 28px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:16px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0;color:var(--acorn);text-wrap:balance}
+.steps{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-family:var(--display);font-weight:700;border-radius:999px;padding:6px 14px;font-size:1rem}
+.c-r{background:var(--react-t);color:var(--react)} .c-a{background:var(--add-t);color:var(--add)} .c-k{background:var(--ask-t);color:var(--ask)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{font-family:var(--display);font-weight:700;font-size:1.05rem;border:2px solid var(--acorn);background:var(--paper);color:var(--acorn);border-radius:12px;padding:10px 16px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--acorn);color:#fff}
+.lead{margin:0;color:var(--soft);font-size:1.05rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.card{aspect-ratio:4/3;max-width:100%;border:none;border-radius:14px;background:var(--paper);box-shadow:0 2px 0 var(--line);font-family:var(--display);font-weight:800;font-size:2rem;color:var(--acorn);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2px}
+.card:hover{transform:translateY(-2px)} .card:focus-visible,.tab:focus-visible,button:focus-visible{outline:3px solid var(--ask);outline-offset:2px}
+.card.done{cursor:default;font-size:1.1rem}
+.card.A{background:var(--teamA-t);color:var(--teamA)} .card.B{background:var(--teamB-t);color:var(--teamB)}
+.card small{font-family:var(--body);font-size:.8rem;font-weight:700}
+.score{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.team{flex:1 1 220px;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:12px;border-radius:14px;padding:12px 18px;border:3px solid transparent;cursor:pointer;font-family:var(--display);font-weight:700;font-size:1.3rem}
+.team.A{background:var(--teamA-t);color:var(--teamA)} .team.B{background:var(--teamB-t);color:var(--teamB)}
+.team.turn.A{border-color:var(--teamA)} .team.turn.B{border-color:var(--teamB)}
+.team b{font-size:2.2rem;font-variant-numeric:tabular-nums}
+.turnlab{font-size:.85rem;font-family:var(--body)}
+.reset{background:none;border:none;color:var(--soft);text-decoration:underline;cursor:pointer;font-size:.95rem}
+/* overlay */
+.ov[hidden]{display:none}
+.ov{position:fixed;inset:0;background:rgba(30,42,27,.55);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px));z-index:20}
+.panel{background:var(--paper);border-radius:18px;max-width:1000px;width:100%;padding:22px;display:flex;flex-direction:column;gap:16px;margin-block:auto}
+.ptop{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.who{font-family:var(--display);font-weight:700;border-radius:999px;padding:6px 14px}
+.who.A{background:var(--teamA-t);color:var(--teamA)} .who.B{background:var(--teamB-t);color:var(--teamB)}
+.say{font-family:var(--display);font-weight:800;font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.2;margin:0;text-wrap:balance}
+.help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.box{border-radius:14px;padding:14px 16px;min-width:0}
+.box h3{font-family:var(--display);margin:0 0 6px;font-size:1.25rem}
+.box ul{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px;font-size:1.15rem}
+.box .e2{color:var(--ask);font-weight:700}
+.b-r{background:var(--react-t)} .b-r h3{color:var(--react)} .b-a{background:var(--add-t)} .b-a h3{color:var(--add)} .b-k{background:var(--ask-t)} .b-k h3{color:var(--ask)}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pt{font-family:var(--display);font-weight:800;font-size:1.25rem;border-radius:14px;border:3px solid;padding:14px;cursor:pointer;background:var(--paper)}
+.pt.r{border-color:var(--react);color:var(--react)} .pt.a{border-color:var(--add);color:var(--add)} .pt.k{border-color:var(--ask);color:var(--ask)}
+.pt[aria-pressed="true"].r{background:var(--react);color:#fff} .pt[aria-pressed="true"].a{background:var(--add);color:#fff} .pt[aria-pressed="true"].k{background:var(--ask);color:#fff}
+.pfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.total{font-family:var(--display);font-weight:800;font-size:1.4rem}
+.go{font-family:var(--display);font-weight:800;font-size:1.2rem;border:none;border-radius:12px;padding:12px 22px;background:var(--acorn);color:#fff;cursor:pointer}
+.ghost{background:none;border:2px solid var(--line);color:var(--soft);font-family:var(--display);font-weight:700;border-radius:12px;padding:10px 16px;cursor:pointer}
+@media (max-width:700px){.help,.pts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card:hover{transform:none}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>React · Add · Ask</h1>
+    <div class="steps"><span class="chip c-r">👍👎 React = 1</span><span class="chip c-a">➕ Add = 2</span><span class="chip c-k">❓ Ask = 3</span></div>
+  </header>
+  <div class="tabs" role="group" aria-label="Round">
+    <button class="tab" id="tab1" aria-pressed="true">Round 1 · I like / I don't like</button>
+    <button class="tab" id="tab2" aria-pressed="false">Round 2 · I think … · agree / disagree</button>
+  </div>
+  <p class="lead" id="lead"></p>
+  <div class="grid" id="grid"></div>
+  <div class="score">
+    <div class="team A" id="tA" role="button" tabindex="0"><span>Team A <span class="turnlab" id="lA"></span></span><b id="sA">0</b></div>
+    <div class="team B" id="tB" role="button" tabindex="0"><span>Team B <span class="turnlab" id="lB"></span></span><b id="sB">0</b></div>
+    <button class="reset" id="reset">New game</button>
+  </div>
+</div>
+
+<div class="ov" id="ov" hidden>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="say">
+    <div class="ptop"><span class="who" id="who"></span><button class="ghost" id="close">✕ Close</button></div>
+    <p class="say" id="say"></p>
+    <div class="help" id="help"></div>
+    <div class="pts">
+      <button class="pt r" id="pR" aria-pressed="false">👍👎 React ✔ +1</button>
+      <button class="pt a" id="pA" aria-pressed="false">➕ Add ✔ +2</button>
+      <button class="pt k" id="pK" aria-pressed="false">❓ Ask ✔ +3</button>
+    </div>
+    <div class="pfoot"><span class="total" id="tot">0 points</span><button class="go" id="give">Give points ▶</button></div>
+  </div>
+</div>
+
+<script>
+const R = {
+  1: { lead: "A team chooses a number. One learner reads the sentence. The next learner reacts, adds and asks.",
+       help: [["👍👎 1. React", ["Me too!", "Me neither!", "Oh, I don't.", "Oh, I do."]],
+              ["➕ 2. Add", ["I like …", "I don't like …", "My street is …"]],
+              ["❓ 3. Ask", ["And you?", "What about you?", "Do you like …?"]]],
+       items: ["I like my neighbourhood.", "I don't like the litter in my street.", "I like my neighbours.", "I don't like noisy streets.", "I like the park near my house.",
+               "I don't like busy roads.", "I like quiet evenings.", "I don't like loud music at night.", "I like helping my neighbours.", "I don't like dirty streets.",
+               "I like shopping at the market.", "I like walking my dog.", "I don't like putting out the bins.", "I like gardening.", "I don't like waiting for the bus.",
+               "I like saying hello to my neighbours.", "I don't like cars on the pavement.", "I like my street.", "I like cooking for my neighbours.", "I don't like the rain."] },
+  2: { lead: "Same game. Now say if you agree or disagree – and give a reason.",
+       help: [["👍👎 1. React", ["I agree.", "I don't agree.", "I'm not sure.", ["⭐ You're right.", 1], ["⭐ I see what you mean, but …", 1]]],
+              ["➕ 2. Add", ["I think … because …", "My street is …", ["⭐ Last week, I …", 1]]],
+              ["❓ 3. Ask", ["What do you think?", "Do you agree?", "Why?"]]],
+       items: ["I think our street is clean.", "I think it is good to know your neighbours.", "I think Burton is a nice town.", "I think parks are important.",
+               "I think a clean-up day is a good idea.", "I think people are friendly here.", "I think saying hello is important.", "I think the buses are good.",
+               "I think loud music at night is OK.", "I think it is important to help old people.", "I think the market is cheap.", "I think the library is useful.",
+               "I think borrowing sugar is OK.", "I think recycling is easy.", "I think our town is safe."] }
+};
+let S = { round: 1, turn: "A", score: { A: 0, B: 0 }, used: { 1: {}, 2: {} }, open: null, picks: { r: 0, a: 0, k: 0 } };
+try { const s = JSON.parse(localStorage.getItem("raa_game_v1")); if (s && s.used) S = Object.assign(S, s, { open: null, picks: { r: 0, a: 0, k: 0 } }); } catch (e) {}
+const $ = id => document.getElementById(id);
+function save() { try { localStorage.setItem("raa_game_v1", JSON.stringify({ round: S.round, turn: S.turn, score: S.score, used: S.used })); } catch (e) {} }
+function draw() {
+  $("tab1").setAttribute("aria-pressed", S.round === 1); $("tab2").setAttribute("aria-pressed", S.round === 2);
+  $("lead").textContent = R[S.round].lead;
+  const g = $("grid"); g.innerHTML = "";
+  R[S.round].items.forEach((_, i) => {
+    const u = S.used[S.round][i], b = document.createElement("button");
+    b.className = "card" + (u ? " done " + u.t : "");
+    b.innerHTML = u ? `Team ${u.t}<small>+${u.p}</small>` : String(i + 1);
+    b.setAttribute("aria-label", u ? `Card ${i + 1}, done, team ${u.t} got ${u.p} points` : `Card ${i + 1}`);
+    if (!u) b.onclick = () => openCard(i);
+    g.appendChild(b);
+  });
+  $("sA").textContent = S.score.A; $("sB").textContent = S.score.B;
+  $("tA").classList.toggle("turn", S.turn === "A"); $("tB").classList.toggle("turn", S.turn === "B");
+  $("lA").textContent = S.turn === "A" ? "· your turn" : ""; $("lB").textContent = S.turn === "B" ? "· your turn" : "";
+}
+function li(x) { return Array.isArray(x) ? `<li class="e2">${x[0]}</li>` : `<li>${x}</li>`; }
+function openCard(i) {
+  S.open = i; S.picks = { r: 0, a: 0, k: 0 };
+  $("say").textContent = "💬 “" + R[S.round].items[i] + "”";
+  $("who").textContent = "Team " + S.turn; $("who").className = "who " + S.turn;
+  $("help").innerHTML = R[S.round].help.map((h, j) => `<div class="box ${["b-r", "b-a", "b-k"][j]}"><h3>${h[0]}</h3><ul>${h[1].map(li).join("")}</ul></div>`).join("");
+  ["pR", "pA", "pK"].forEach(id => $(id).setAttribute("aria-pressed", "false")); total();
+  $("ov").hidden = false; $("give").focus();
+}
+function total() { const t = S.picks.r + S.picks.a + S.picks.k; $("tot").textContent = t + (t === 1 ? " point" : " points"); return t; }
+[["pR", "r", 1], ["pA", "a", 2], ["pK", "k", 3]].forEach(([id, k, v]) => $(id).onclick = () => {
+  S.picks[k] = S.picks[k] ? 0 : v; $(id).setAttribute("aria-pressed", !!S.picks[k]); total();
+});
+$("give").onclick = () => {
+  const p = total(); S.score[S.turn] += p; S.used[S.round][S.open] = { t: S.turn, p };
+  S.turn = S.turn === "A" ? "B" : "A"; $("ov").hidden = true; save(); draw();
+};
+$("close").onclick = () => { $("ov").hidden = true; };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("ov").hidden = true; });
+$("tab1").onclick = () => { S.round = 1; save(); draw(); }; $("tab2").onclick = () => { S.round = 2; save(); draw(); };
+["A", "B"].forEach(t => { const el = $("t" + t); const f = () => { S.turn = t; save(); draw(); }; el.onclick = f; el.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); f(); } }; });
+let armed = false;
+$("reset").onclick = () => {
+  if (!armed) { armed = true; $("reset").textContent = "Tap again to start a new game"; setTimeout(() => { armed = false; $("reset").textContent = "New game"; }, 3000); return; }
+  S = { round: 1, turn: "A", score: { A: 0, B: 0 }, used: { 1: {}, 2: {} }, open: null, picks: { r: 0, a: 0, k: 0 } }; armed = false; $("reset").textContent = "New game"; save(); draw();
+};
+draw();
+</script>
+
+</body></html>

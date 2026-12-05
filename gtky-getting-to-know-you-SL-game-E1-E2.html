@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#012169">
+<title>Getting to Know You – Speaking and Listening – Game</title>
+<style>
+:root{--navy:#012169;--red:#C8102E;--g:#2E7D32;--gl:#EAF4E4;--b:#1565C0;--bl:#E3EEF9;--amber:#F2A900;--ink:#262626;--grey:#9AA5A0;
+  --u:min(1.1vh,2.1vw)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#EEF3FB;color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif}
+body{display:flex;flex-direction:column;height:100dvh}
+header{flex:none;height:calc(var(--u)*7);min-height:40px;background:var(--navy);color:#fff;display:flex;align-items:center;gap:calc(var(--u)*1.2);padding:0 calc(var(--u)*1.5);border-bottom:4px solid var(--red)}
+header h1{font-size:calc(var(--u)*2.6);margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header button{background:#fff;color:var(--navy);border:0;border-radius:999px;padding:calc(var(--u)*.6) calc(var(--u)*1.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2);cursor:pointer;white-space:nowrap}
+main{flex:1;min-height:0;display:flex;flex-direction:column;padding:calc(var(--u)*1.5);max-width:1100px;width:100%;margin:0 auto}
+.screen{flex:1;min-height:0;display:flex;flex-direction:column;gap:calc(var(--u)*1.2)}
+.panel{background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2.5);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.center{text-align:center}
+.t1{font-size:calc(var(--u)*4.2);font-weight:700;margin:0}
+.t2{font-size:calc(var(--u)*3);font-weight:700;margin:0}
+.t3{font-size:calc(var(--u)*2.5);margin:0}
+.btn{border:3px solid var(--ink);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.1) calc(var(--u)*2.4);font:inherit;font-weight:700;font-size:calc(var(--u)*2.9);color:#fff;background:var(--navy);cursor:pointer;box-shadow:0 4px 0 rgba(0,0,0,.25);white-space:nowrap}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+.btn.g{background:var(--g)}.btn.b{background:var(--b)}.btn.w{background:#fff;color:var(--ink)}.btn.s{font-size:calc(var(--u)*2.3);padding:calc(var(--u)*.8) calc(var(--u)*1.6)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:calc(var(--u)*1.2);justify-content:center;align-items:center;flex-wrap:wrap}
+.blocks{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2);grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr)}
+@media (min-aspect-ratio:1/1){.blocks{grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,1fr)}}
+.blk{min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*.8);cursor:pointer;text-align:center}
+.blk .em{font-size:calc(var(--u)*6);line-height:1}
+.blk b{font-size:calc(var(--u)*2.3);line-height:1.15}
+.tag{display:inline-block;border-radius:999px;padding:calc(var(--u)*.3) calc(var(--u)*1.2);font-size:calc(var(--u)*1.8);font-weight:700;color:#fff;background:var(--grey)}
+.tag.amber{background:var(--amber);color:#262626}.tag.green{background:var(--g)}
+.bar{flex:none;height:calc(var(--u)*1.4);background:#DDE3EA;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
+.qhead{flex:none;display:flex;align-items:center;gap:calc(var(--u)*1.2)}
+.qhead .t2{flex:1}
+.instr{flex:none;font-size:calc(var(--u)*2.6);text-align:center;margin:0}
+.stage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*1.4);padding:calc(var(--u)*1.2)}
+.tiles{width:100%;flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.2)}
+.tiles.t3{grid-template-columns:1fr;grid-template-rows:repeat(3,1fr)}
+.tiles.t4{grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(2,1fr)}
+@media (min-aspect-ratio:1/1){.tiles.t4{grid-template-columns:repeat(4,1fr);grid-template-rows:1fr}.tiles.t3{grid-template-columns:repeat(3,1fr);grid-template-rows:1fr}}
+.tile{min-height:0;background:#fff;border:3px solid var(--ink);border-radius:calc(var(--u)*2);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:700;font-size:calc(var(--u)*2.5);text-align:center;padding:calc(var(--u)*.6);line-height:1.15}
+.tile .em{font-size:calc(var(--u)*6);line-height:1.05}
+.tiles.t3 .tile{flex-direction:row;gap:calc(var(--u)*1.2)}.tiles.t3 .tile .em{font-size:calc(var(--u)*4)}
+@media (min-aspect-ratio:1/1){.tiles.t3 .tile{flex-direction:column}}
+.tile.ok{background:var(--gl);border-color:var(--g)}.tile.no{background:#FDE7E9;border-color:var(--red)}
+.bigem{font-size:calc(var(--u)*14);line-height:1}
+.sent{font-size:calc(var(--u)*3.8);font-weight:700;text-align:center;margin:0}
+.bubble{background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2.2);font-size:calc(var(--u)*3.2);font-weight:700;text-align:center}
+.foot{flex:none;height:calc(var(--u)*20);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.8)}
+.fb{font-size:calc(var(--u)*3);font-weight:700;min-height:1.2em;text-align:center}
+.fb.ok{color:var(--g)}.fb.no{color:var(--red)}
+.model{background:#FFF6CC;border-radius:calc(var(--u)*1.5);padding:calc(var(--u)*.5) calc(var(--u)*1.4);font-size:calc(var(--u)*2.3);line-height:1.2;text-align:center}
+.foot .row{flex-wrap:nowrap}.foot .btn.s{font-size:calc(var(--u)*2.1);padding:calc(var(--u)*.7) calc(var(--u)*1.2)}
+.foot .fb:empty{display:none}
+.card{width:100%;flex:1;min-height:0;background:var(--bl);border-radius:calc(var(--u)*2);padding:calc(var(--u)*1.2) calc(var(--u)*2);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*.8)}
+.card p{margin:0;font-size:calc(var(--u)*2.35);line-height:1.2}
+.ticks{display:grid;grid-template-columns:repeat(2,1fr);gap:calc(var(--u)*.8) calc(var(--u)*2);width:100%}
+.ticks label{font-size:calc(var(--u)*2.5);display:flex;align-items:center;gap:calc(var(--u)*1)}
+.ticks input{width:calc(var(--u)*3.2);height:calc(var(--u)*3.2)}
+.timer{font-size:calc(var(--u)*5);font-weight:700;color:var(--navy)}
+.note{font-size:calc(var(--u)*2.1);color:#555;margin:0;text-align:center}
+.read{font-size:calc(var(--u)*2.2);color:#555}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header><span style="font-size:calc(var(--u)*3.4)">👋</span><h1>Getting to Know You – Speaking &amp; Listening</h1>
+<button id="speedBtn" onclick="toggleSpeed()">🐢 Slow</button><button id="homeBtn" class="hide" onclick="showBlocks()">☰ Blocks</button></header>
+<main id="app"></main>
+<audio id="player" preload="auto"></audio>
+<script>
+/* ===== ESOL Speaking & Listening game · Iwona's ESOL Games · built 4–5 Dec 2026 =====
+   • One screen: no scrolling on phones, tablets and computers.
+   • No microphone needed: learners say it OUT LOUD, tap 🔊 Check, then tick ✓ or ✗ honestly.
+   • Voices: AUDIO holds ElevenLabs clips (data:audio/mpeg;base64,…) keyed by id. If a clip is missing the game
+     shows the words instead ("read it"), so it works before the voices are made. See VOICES below for what to record.
+   • Pictures: emoji for now (CFG em fields) – can be swapped for images later. */
+const AUDIO = {};
+const CFG = {"key": "gtky-sl", "title": "Getting to Know You", "icon": "👋", "levels": {"1": {"name": "Entry 1", "blocks": [{"id": "gtky1", "em": "👂", "title": "Listen: countries", "type": "pick", "n": 8, "instr": "Listen. Tap the picture.", "items": [{"a": "gtky_w1", "say": "Pakistan.", "opts": [["🇵🇰", "Pakistan"], ["🇵🇱", "Poland"], ["🇷🇴", "Romania"], ["🇦🇫", "Afghanistan"]], "ans": "Pakistan"}, {"a": "gtky_w2", "say": "Poland.", "opts": [["🇵🇱", "Poland"], ["🇺🇦", "Ukraine"], ["🇪🇷", "Eritrea"], ["🇭🇺", "Hungary"]], "ans": "Poland"}, {"a": "gtky_w3", "say": "Ukraine.", "opts": [["🇺🇦", "Ukraine"], ["🇷🇴", "Romania"], ["🇦🇫", "Afghanistan"], ["🇦🇴", "Angola"]], "ans": "Ukraine"}, {"a": "gtky_w4", "say": "Romania.", "opts": [["🇷🇴", "Romania"], ["🇪🇷", "Eritrea"], ["🇭🇺", "Hungary"], ["🇹🇭", "Thailand"]], "ans": "Romania"}, {"a": "gtky_w5", "say": "Eritrea.", "opts": [["🇪🇷", "Eritrea"], ["🇦🇫", "Afghanistan"], ["🇦🇴", "Angola"], ["🇭🇰", "Hong Kong"]], "ans": "Eritrea"}, {"a": "gtky_w6", "say": "Afghanistan.", "opts": [["🇦🇫", "Afghanistan"], ["🇭🇺", "Hungary"], ["🇹🇭", "Thailand"], ["🇸🇰", "Slovakia"]], "ans": "Afghanistan"}, {"a": "gtky_w7", "say": "Hungary.", "opts": [["🇭🇺", "Hungary"], ["🇦🇴", "Angola"], ["🇭🇰", "Hong Kong"], ["🇨🇿", "the Czech Republic"]], "ans": "Hungary"}, {"a": "gtky_w8", "say": "Angola.", "opts": [["🇦🇴", "Angola"], ["🇹🇭", "Thailand"], ["🇸🇰", "Slovakia"], ["🇵🇰", "Pakistan"]], "ans": "Angola"}, {"a": "gtky_w9", "say": "Thailand.", "opts": [["🇹🇭", "Thailand"], ["🇭🇰", "Hong Kong"], ["🇨🇿", "the Czech Republic"], ["🇵🇱", "Poland"]], "ans": "Thailand"}, {"a": "gtky_w10", "say": "Hong Kong.", "opts": [["🇭🇰", "Hong Kong"], ["🇸🇰", "Slovakia"], ["🇵🇰", "Pakistan"], ["🇺🇦", "Ukraine"]], "ans": "Hong Kong"}, {"a": "gtky_w11", "say": "Slovakia.", "opts": [["🇸🇰", "Slovakia"], ["🇨🇿", "the Czech Republic"], ["🇵🇱", "Poland"], ["🇷🇴", "Romania"]], "ans": "Slovakia"}, {"a": "gtky_w12", "say": "The Czech Republic.", "opts": [["🇨🇿", "the Czech Republic"], ["🇵🇰", "Pakistan"], ["🇺🇦", "Ukraine"], ["🇪🇷", "Eritrea"]], "ans": "the Czech Republic"}]}, {"id": "gtky2", "em": "🎧", "title": "Listen: about me", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "gtky_l1", "say": "Hi, I'm Daria. I'm from Ukraine.", "ask": "Where is she from?", "opts": [["🇺🇦", "Ukraine"], ["🇷🇴", "Romania"], ["🇵🇱", "Poland"]], "ans": "Ukraine", "model": ""}, {"a": "gtky_l2", "say": "My name is Ahmed. A – H – M – E – D.", "ask": "His name?", "opts": [["", "Ahmed"], ["", "Ahmad"], ["", "Amed"]], "ans": "Ahmed", "model": ""}, {"a": "gtky_l3", "say": "I live in Hanley, in Stoke-on-Trent.", "ask": "Where?", "opts": [["🏙️", "Hanley"], ["🏙️", "Burslem"], ["🏙️", "London"]], "ans": "Hanley", "model": ""}, {"a": "gtky_l4", "say": "I'm thirty-four years old.", "ask": "How old?", "opts": [["", "34"], ["", "24"], ["", "43"]], "ans": "34", "model": ""}, {"a": "gtky_l5", "say": "This is Grace. She's from Nigeria. She's a nurse.", "ask": "Her job?", "opts": [["👩‍⚕️", "a nurse"], ["🧑‍🏫", "a teacher"], ["🧹", "a cleaner"]], "ans": "a nurse", "model": ""}, {"a": "gtky_l6", "say": "I speak Urdu, Punjabi and a little English.", "ask": "How many languages?", "opts": [["", "three"], ["", "two"], ["", "four"]], "ans": "three", "model": ""}]}, {"id": "gtky3", "em": "🗣️", "title": "Say it: countries", "type": "say", "n": 8, "instr": "1. Say it out loud. &nbsp; 2. Tap 🔊 Check.", "items": [{"em": "🇵🇰", "model": "Pakistan.", "a": "gtky_w1"}, {"em": "🇵🇱", "model": "Poland.", "a": "gtky_w2"}, {"em": "🇺🇦", "model": "Ukraine.", "a": "gtky_w3"}, {"em": "🇷🇴", "model": "Romania.", "a": "gtky_w4"}, {"em": "🇪🇷", "model": "Eritrea.", "a": "gtky_w5"}, {"em": "🇦🇫", "model": "Afghanistan.", "a": "gtky_w6"}, {"em": "🇭🇺", "model": "Hungary.", "a": "gtky_w7"}, {"em": "🇦🇴", "model": "Angola.", "a": "gtky_w8"}, {"em": "🇹🇭", "model": "Thailand.", "a": "gtky_w9"}, {"em": "🇭🇰", "model": "Hong Kong.", "a": "gtky_w10"}, {"em": "🇸🇰", "model": "Slovakia.", "a": "gtky_w11"}, {"em": "🇨🇿", "model": "The Czech Republic.", "a": "gtky_w12"}]}, {"id": "gtky4", "em": "✏️", "title": "I'm · he's · she's · my · his · her", "type": "gap", "items": [{"s": "___ name is Marek.", "ans": "My", "opts": ["My", "I", "Me"], "a": "gtky_g1"}, {"s": "She ___ from Poland.", "ans": "'s", "opts": ["'s", "'m", "'re"], "a": "gtky_g2"}, {"s": "What’s ___ name? – His name is Leo.", "ans": "his", "opts": ["his", "her", "he"], "a": "gtky_g3"}, {"s": "___ from Eritrea. (I)", "ans": "I'm", "opts": ["I'm", "I", "My"], "a": "gtky_g4"}, {"s": "Where ___ you from?", "ans": "are", "opts": ["are", "is", "do"], "a": "gtky_g5"}, {"s": "This is Grace. ___ name is Grace.", "ans": "Her", "opts": ["Her", "His", "She"], "a": "gtky_g6"}]}, {"id": "gtky5", "em": "👋", "title": "Meet a new classmate", "type": "chat", "who": "🙋‍♀️", "instr": "A new student talks to you. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "gtky_r1", "line": "Hi! I'm Elif. What's your name?", "model": "Hi Elif. I'm … . Nice to meet you.", "hint": "Say your name."}, {"a": "gtky_r2", "line": "Nice to meet you too. Where are you from?", "model": "I'm from … ."}, {"a": "gtky_r3", "line": "Where do you live?", "model": "I live in … ."}, {"a": "gtky_r4", "line": "Can you spell your name, please?", "model": "Yes. It’s … .", "hint": "Spell it: A – B – C …"}, {"a": "gtky_r5", "line": "See you tomorrow!", "model": "Bye! See you tomorrow."}]}, {"id": "gtky6", "em": "🎤", "title": "My talk: about me", "type": "talk", "card": "Talk about you.", "points": ["What is your name? Where are you from?", "Where do you live? Who do you live with?", "What languages do you speak?"], "help": ["My name is … . I'm from … .", "I live in … with … .", "I speak … and a little English."]}, {"id": "gtky7", "em": "⭐", "title": "Challenge: the college office", "type": "chat", "who": "🧑‍💼", "instr": "You are at the college office. Answer out loud. Then tap 🔊 Check.", "items": [{"a": "gtky_q1", "line": "Good morning. What’s your first name?", "model": "My first name is … ."}, {"a": "gtky_q2", "line": "And your surname?", "model": "My surname is … ."}, {"a": "gtky_q3", "line": "Can you spell it, please?", "model": "… – … – … .", "hint": "Spell your surname."}, {"a": "gtky_q4", "line": "What's your phone number?", "model": "It’s 07 … .", "hint": "Say your number."}, {"a": "gtky_q5", "line": "What's your address?", "model": "It's … Road, Stoke-on-Trent.", "hint": "Say your address."}]}]}, "2": {"name": "Entry 2", "blocks": [{"id": "gtky21", "em": "👂", "title": "Listen: people’s stories", "type": "pick", "instr": "Listen. Tap the answer.", "items": [{"a": "gtky_L1", "say": "I came to the UK in 2022 with my husband and children.", "ask": "When did she come?", "opts": [["", "2022"], ["", "2012"], ["", "2020"]], "ans": "2022", "model": ""}, {"a": "gtky_L2", "say": "I've lived in Stoke for three years.", "ask": "How long?", "opts": [["", "three years"], ["", "three months"], ["", "thirteen years"]], "ans": "three years", "model": ""}, {"a": "gtky_L3", "say": "In my country, I was a teacher. Now I work in a warehouse.", "ask": "Job in her country?", "opts": [["", "a teacher"], ["", "a warehouse worker"], ["", "a nurse"]], "ans": "a teacher", "model": ""}, {"a": "gtky_L4", "say": "I'm learning English because I want to get a better job.", "ask": "Why?", "opts": [["", "to get a better job"], ["", "to go on holiday"], ["", "to help her children"]], "ans": "to get a better job", "model": ""}, {"a": "gtky_L5", "say": "My sister lives in Manchester, but my parents are in Poland.", "ask": "Where are his parents?", "opts": [["", "in Poland"], ["", "in Manchester"], ["", "in Stoke"]], "ans": "in Poland", "model": ""}]}, {"id": "gtky22", "em": "🗣️", "title": "Say it: the past", "type": "say", "instr": "Make a sentence in the past. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "In 2021, I came to the UK.", "a": "gtky_s1", "prompt": "2021 · I · come · to the UK"}, {"model": "In my country, I was a cook.", "a": "gtky_s2", "prompt": "in my country · I · be · a cook"}, {"model": "Last year, we moved to Stoke.", "a": "gtky_s3", "prompt": "last year · we · move · to Stoke"}, {"model": "In September, I started this course.", "a": "gtky_s4", "prompt": "in September · I · start · this course"}, {"model": "My family lived in Kabul.", "a": "gtky_s5", "prompt": "my family · live · in Kabul"}, {"model": "I learnt English at school.", "a": "gtky_s6", "prompt": "I · learn · English · at school"}]}, {"id": "gtky23", "em": "✏️", "title": "questions: do · does · are · is", "type": "gap", "items": [{"s": "Where ___ you live?", "ans": "do", "opts": ["do", "are", "does"], "a": "gtky_G1"}, {"s": "Where ___ she from?", "ans": "is", "opts": ["is", "does", "are"], "a": "gtky_G2"}, {"s": "What ___ he do? – He’s a driver.", "ans": "does", "opts": ["does", "is", "do"], "a": "gtky_G3"}, {"s": "How long ___ you lived here?", "ans": "have", "opts": ["have", "are", "do"], "a": "gtky_G4"}, {"s": "___ you married?", "ans": "Are", "opts": ["Are", "Do", "Is"], "a": "gtky_G5"}, {"s": "When ___ you come to the UK?", "ans": "did", "opts": ["did", "do", "are"], "a": "gtky_G6"}]}, {"id": "gtky24", "em": "❓", "title": "Ask the question", "type": "say", "instr": "Make the question. Say it out loud. Then tap 🔊 Check.", "items": [{"model": "Where are you from?", "a": "gtky_k1", "prompt": "you · from · where?"}, {"model": "What's your name?", "a": "gtky_k2", "prompt": "your · name · what?"}, {"model": "Where do you live?", "a": "gtky_k3", "prompt": "you · live · where?"}, {"model": "When did you come to the UK?", "a": "gtky_k4", "prompt": "you · come · to the UK · when?"}, {"model": "What languages do you speak?", "a": "gtky_k5", "prompt": "languages · you · speak · what?"}, {"model": "Have you got any children?", "a": "gtky_k6", "prompt": "you · got · children?"}]}, {"id": "gtky25", "em": "🤝", "title": "Introduce yourself", "type": "chat", "who": "🧑", "instr": "A neighbour asks about you. Answer with details. Then tap 🔊 Check.", "items": [{"a": "gtky_R1", "line": "Hello! I'm Tom from number 12. Are you new here?", "model": "Hi Tom. Yes, I am. I moved here last month. I'm … ."}, {"a": "gtky_R2", "line": "Welcome! Where are you from?", "model": "I'm from … . It's in … .", "hint": "country + where it is"}, {"a": "gtky_R3", "line": "Why did you come to Stoke?", "model": "I came here because my husband works here.", "hint": "because …"}, {"a": "gtky_R4", "line": "Do you like it here?", "model": "Yes, I do. The people are friendly, but the weather is cold!", "hint": "yes + but …"}, {"a": "gtky_R5", "line": "What do you do?", "model": "I'm studying English at college, and I'd like to work in a hospital."}]}, {"id": "gtky26", "em": "🎤", "title": "My talk: my life story", "type": "talk", "card": "Talk about your life.", "points": ["Where are you from? When did you come to the UK?", "What did you do in your country?", "What are your plans for the future?"], "help": ["I'm from … . I came to the UK in … .", "In my country, I was a … / I worked … .", "In the future, I'd like to … because … ."]}, {"id": "gtky27", "em": "⭐", "title": "Challenge: give your opinion", "type": "say", "instr": "Do you agree or disagree? Say why: <b>I agree / I don’t agree, because …</b> Then tap 🔊 Check.", "items": [{"model": "I don't agree, because the spelling is very difficult. What do you think?", "a": "gtky_o1", "em": "📚", "prompt": "“Learning English is easy.”"}, {"model": "I agree, because there are lots of parks and schools.", "a": "gtky_o2", "em": "🏙️", "prompt": "“Stoke is a good place for families.”"}, {"model": "I agree, because my children can talk to their grandparents.", "a": "gtky_o3", "em": "🗣️", "prompt": "“It is important to keep your first language.”"}, {"model": "I partly agree. My neighbours are friendly, but some people are not.", "a": "gtky_o4", "em": "🙂", "prompt": "“People in the UK are friendly.”"}, {"model": "I agree, because you need it for work and the doctor.", "a": "gtky_o5", "em": "🌍", "prompt": "“Everybody should learn the language of their new country.”"}]}]}}};
+const E = s => document.querySelector(s), app = E('#app'), player = E('#player');
+const KEY = CFG.key + '-';
+const store = {get(k, d) { try { const v = localStorage.getItem(KEY + k); return v === null ? d : JSON.parse(v) } catch (e) { return d } },
+               set(k, v) { try { localStorage.setItem(KEY + k, JSON.stringify(v)) } catch (e) {} }};
+let slow = store.get('slow', true);
+function toggleSpeed() { slow = !slow; store.set('slow', slow); updSpeed() }
+function updSpeed() { E('#speedBtn').textContent = slow ? '🐢 Slow' : '🐇 Normal' }
+updSpeed();
+const has = id => !!(id && AUDIO[id]);
+function play(id) {
+  if (!has(id)) return;
+  try { player.pause(); player.src = AUDIO[id]; player.playbackRate = slow ? 1 : 1.3; player.preservesPitch = true; player.play().catch(() => {}) } catch (e) {}
+}
+const q = s => JSON.stringify(s).replace(/"/g, '&quot;');
+const LEVELS = CFG.levels;
+let LEVEL = null, B = null, S = null;
+function st(id) { return store.get('st-' + id, 'new') }
+function tag(s) { return s === 'done' ? '<span class="tag green">✓ GREEN</span>' : s === 'try' ? '<span class="tag amber">try again</span>' : '<span class="tag">not started</span>' }
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]] } return a }
+
+function home() {
+  LEVEL = null; E('#homeBtn').classList.add('hide'); player.pause();
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center">
+    <div class="bigem">${CFG.icon}</div><p class="t1">${CFG.title}<br>Speaking &amp; Listening</p>
+    <div class="row"><button class="btn g" onclick="pick(1)">Entry 1</button><button class="btn b" onclick="pick(2)">Entry 2</button></div>
+    <p class="t3">Choose a block. Get <b style="color:var(--g)">GREEN</b> in every block! 🟢</p>
+    <p class="note">🎧 Use earphones to listen. 🗣️ No microphone needed – say it out loud, to yourself or a partner.</p></div>`;
+}
+function pick(l) {
+  if (!LEVELS[l] || LEVELS[l].soon) {
+    app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">🔜</div>
+      <p class="t1" style="color:var(--b)">Entry ${l} – coming soon</p><p class="t3">Play Entry 1 – it is good practice too!</p>
+      <button class="btn w" onclick="home()">⬅ Back</button></div>`; return }
+  LEVEL = l; showBlocks();
+}
+function showBlocks() {
+  if (!LEVEL) return home();
+  player.pause(); E('#homeBtn').classList.add('hide');
+  const L = LEVELS[LEVEL], done = L.blocks.filter(b => st(b.id) === 'done').length;
+  app.innerHTML = `<div class="screen">
+    <div class="qhead"><p class="t2" style="color:var(--g)">${L.name} – choose a block</p><span class="t3">${done}/${L.blocks.length} 🟢</span></div>
+    <div class="bar"><i style="width:${100 * done / L.blocks.length}%"></i></div>
+    <div class="blocks">${L.blocks.map((b, i) => `<div class="panel blk" onclick="start(${i})"><span class="em">${b.em}</span><b>${i + 1}. ${b.title}</b>${tag(st(b.id))}</div>`).join('')}
+      <div class="panel blk" style="cursor:default;gap:calc(var(--u)*1)">${done === L.blocks.length ? '<b>🏆 All GREEN!<br>Show your teacher.</b>' : ''}
+        <button class="btn w s" onclick="home()">⬅ Level</button><button class="btn w s" onclick="resetLevel()">🗑 Start again</button></div></div></div>`;
+}
+function resetLevel() { LEVELS[LEVEL].blocks.forEach(b => { try { localStorage.removeItem(KEY + 'st-' + b.id) } catch (e) {} }); showBlocks() }
+
+function start(i) {
+  B = LEVELS[LEVEL].blocks[i]; E('#homeBtn').classList.remove('hide');
+  S = {i: 0, ok: 0};
+  if (B.type === 'talk') S.list = [0];
+  else if (B.type === 'chat' || B.type === 'full') S.list = B.items;
+  else S.list = shuffle(B.items).slice(0, B.n || 99);
+  if (st(B.id) !== 'done') store.set('st-' + B.id, 'try');
+  render();
+}
+function frame(instr, stage, foot = '') {
+  const pct = Math.round(100 * S.i / S.list.length);
+  app.innerHTML = `<div class="screen"><div class="qhead"><p class="t2">${B.em} ${B.title}</p><span class="t3">${Math.min(S.i + 1, S.list.length)}/${S.list.length}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div><p class="instr">${instr}</p>
+    <div class="panel stage">${stage}</div><div class="foot" id="foot">${foot}</div></div>`;
+}
+function render() { ({pick: pickQ, say, gap, chat, talk, full})[B.type]() }
+function next(ok) { if (ok) S.ok++; S.i++; S.i >= S.list.length ? finish() : render() }
+function finish() {
+  const pass = B.type === 'talk' || S.ok / S.list.length >= 0.8;
+  if (pass) store.set('st-' + B.id, 'done');
+  const idx = LEVELS[LEVEL].blocks.indexOf(B);
+  app.innerHTML = `<div class="screen center" style="justify-content:center;align-items:center"><div class="bigem">${pass ? '🟢' : '🟠'}</div>
+    <p class="t1">${B.type === 'talk' ? 'Well done!' : S.ok + ' / ' + S.list.length}</p>
+    <p class="t3">${pass ? 'GREEN – great work!' : 'Nearly! You need 80% for GREEN.'}</p>
+    <div class="row"><button class="btn" onclick="showBlocks()">☰ Blocks</button>${pass ? '' : `<button class="btn g" onclick="start(${idx})">↻ Try again</button>`}</div></div>`;
+}
+function setFoot(ok, model, btns) {
+  E('#foot').innerHTML = `<div class="fb ${ok === null ? '' : ok ? 'ok' : 'no'}">${ok === null ? '' : ok ? '✓ Yes!' : '✗ Not quite.'}</div>${model ? `<div class="model">${model}</div>` : ''}<div class="row">${btns}</div>`;
+}
+const NEXT = ok => `<button class="btn g" onclick="next(${ok})">Next ➜</button>`;
+const AGAIN = id => has(id) ? `<button class="btn w s" onclick="play('${id}')">🔊 Again</button>` : '';
+/* listen button, or the words to read when the voice is not there yet */
+function listenBox(id, text, who) {
+  return has(id) ? `<button class="btn" onclick="play('${id}')">🔊 Listen</button>`
+    : `<div class="bubble">${who ? who + ' ' : ''}${text}</div><span class="read">📖 Read it (voice coming soon)</span>`;
+}
+function tiles(opts) {
+  const n = opts.length === 3 ? 't3' : 't4';
+  return `<div class="tiles ${n}">${opts.map((o, k) => `<div class="tile" data-k="${k}" onclick="tapPick(this)">${o[0] ? `<span class="em">${o[0]}</span>` : ''}${o[1]}</div>`).join('')}</div>`;
+}
+/* pick: listen (or read), tap the right answer */
+function pickQ() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts);
+  frame(it.q || B.instr || 'Listen. Tap the answer.', `${listenBox(it.a, it.say, B.who)}${it.ask ? `<p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>` : ''}${tiles(S.opts)}`);
+  play(it.a);
+}
+function tapPick(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i];
+  const ok = S.opts[el.dataset.k][1] === it.ans;
+  document.querySelectorAll('.tile').forEach(t => { if (S.opts[t.dataset.k][1] === it.ans) t.classList.add('ok') });
+  if (!ok) el.classList.add('no');
+  setFoot(ok, has(it.a) || B.type === 'full' ? (it.model || it.say || '') : (it.model || ''), AGAIN(it.a) + NEXT(ok));
+}
+/* say: picture / prompt → say it → Check → model (voice if there) → tick */
+function sayFoot(js) { return `<div class="row"><button class="btn b" onclick="${js}">🔊 Check</button></div>` }
+function judge(model, id) {
+  play(id);
+  setFoot(null, '🗣️ ' + model, AGAIN(id) + `<button class="btn g s" onclick="next(true)">✓ I said it</button><button class="btn w s" onclick="next(false)">✗ Not yet</button>`);
+}
+function say() {
+  const it = S.list[S.i];
+  frame(B.instr || '1. Say it out loud. &nbsp; 2. Tap 🔊 Check.',
+    `${it.em ? `<div class="bigem">${it.em}</div>` : ''}${it.prompt ? `<p class="sent">${it.prompt}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.a || ''}')`));
+}
+/* gap: choose the word, then say the sentence */
+function gap() {
+  const it = S.list[S.i]; S.lock = false;
+  frame(B.instr || 'Choose the word. Then say the sentence out loud.', `${it.em ? `<div class="bigem" style="font-size:calc(var(--u)*9)">${it.em}</div>` : ''}<p class="sent">${it.s.replace('___', '<u>&nbsp;&nbsp;?&nbsp;&nbsp;</u>')}</p>
+    <div class="row">${shuffle(it.opts).map(o => `<button class="btn w" data-o="${o}" onclick="tapGap(this)">${o}</button>`).join('')}</div>`);
+}
+function tapGap(el) {
+  if (S.lock) return; S.lock = true; const it = S.list[S.i], ok = el.dataset.o === it.ans;
+  document.querySelectorAll('.stage .btn').forEach(x => { if (x.dataset.o === it.ans) x.style.background = 'var(--gl)'; else if (x === el) x.style.background = '#FDE7E9' });
+  play(it.a); setFoot(ok, '🗣️ ' + it.s.replace('___', '<b>' + it.ans + '</b>'), AGAIN(it.a) + NEXT(ok));
+}
+/* chat: a person speaks → you answer out loud → Check → model */
+function chat() {
+  const it = S.list[S.i];
+  frame(B.instr, `<div class="bigem" style="font-size:calc(var(--u)*9)">${B.who}</div><div class="bubble">${it.line}</div>
+     ${has(it.a) ? `<button class="btn w s" onclick="play('${it.a}')">🔊 Listen again</button>` : ''}${it.hint ? `<p class="note">💡 ${it.hint}</p>` : ''}`,
+    sayFoot(`judge(${q(it.model)},'${it.ma || ''}')`));
+  play(it.a);
+}
+/* full: listen to the whole recording (or read it), answer questions like the exam */
+function full() {
+  const it = S.list[S.i]; S.lock = false; S.opts = shuffle(it.opts.map(o => ['', o]));
+  const rec = has(B.a) ? `<button class="btn s" onclick="play('${B.a}')">🔊 Listen to ${B.recName}</button>`
+    : `<button class="btn w s" onclick="E('#tr').classList.toggle('hide');E('#qa').classList.toggle('hide')">📖 Read ${B.recName} / questions</button>`;
+  frame(B.instr, `<div class="row">${rec}</div><div id="tr" class="model hide" style="font-size:calc(var(--u)*2.3);flex:1;display:flex;align-items:center">${B.text}</div>
+    <div id="qa" style="display:contents"><p class="sent" style="font-size:calc(var(--u)*3)">${it.ask}</p>${tiles(S.opts)}</div>`);
+  if (S.i === 0) play(B.a);
+}
+let TIMER = null;
+function talk() {
+  clearInterval(TIMER); S.help = false;
+  frame('Like the exam: read → think (words only) → talk for 1 minute → tick.',
+    `<div class="card" id="card"><p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}</div>
+     <div class="row"><button class="btn w s" id="helpBtn" onclick="toggleHelp()">💡 Help</button><span class="timer" id="tm">1:00</span><button class="btn b s" id="goBtn" onclick="startTimer()">▶ Start</button></div>
+     <div class="ticks">${B.points.map((p, i) => `<label><input type="checkbox" class="tk"> Point ${i + 1} ✓</label>`).join('')}<label><input type="checkbox" class="tk"> 1 minute ✓</label></div>`,
+    `<p class="note">👥 With a partner: you talk, your partner ticks.</p><div class="row"><button class="btn g" onclick="talkDone()">✓ Finished</button></div>`);
+}
+function toggleHelp() {
+  const c = E('#card'); S.help = !S.help;
+  c.innerHTML = S.help ? `<p><b>💡 Help</b></p>${B.help.map(h => `<p>${h}</p>`).join('')}` : `<p><b>${B.card}</b></p>${B.points.map(p => `<p>• ${p}</p>`).join('')}`;
+}
+function startTimer() {
+  let t = 60; clearInterval(TIMER); E('#goBtn').disabled = true;
+  TIMER = setInterval(() => { t--; const el = E('#tm'); if (!el) return clearInterval(TIMER); el.textContent = '0:' + String(t).padStart(2, '0');
+    if (t <= 0) { clearInterval(TIMER); el.textContent = '⏰ Stop!'; E('#goBtn').disabled = false; E('#goBtn').textContent = '↻ Again' } }, 1000);
+}
+function talkDone() {
+  const n = [...document.querySelectorAll('.tk')].filter(x => x.checked).length;
+  if (n < 3) { E('#foot').querySelector('.note').textContent = '☝️ Tick at least 3 boxes – talk again with your notes!'; return }
+  clearInterval(TIMER); S.i = 1; finish();
+}
+home();
+</script>
+</body>
+</html>
