@@ -67,6 +67,17 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10p
 .say.big{font-size:clamp(30px,8vh,80px);padding:.1em .6em}
 /* options */
 .opts{flex:1.25 1 0;min-height:0;display:grid;gap:12px}
+.opts.pics .opt{flex-direction:column;gap:.6vh;padding:10px 14px}
+.opts.pics .opt .e{line-height:1}
+.opts.pics{flex:1.6 1 0}
+.learn{justify-content:space-evenly;gap:1vh}
+.card.learn .instr{font-size:calc(var(--lf,30px)*.65)}
+.card.learn h2{font-size:calc(var(--lf,30px)*1.05)}
+.lrow{display:grid!important;grid-template-columns:.9fr 2.2fr!important;max-height:none!important;font-size:var(--lf,30px)!important;padding:.5vh 1vw!important;gap:1.5vw!important;flex:1 1 auto!important;min-height:min-content!important}
+.lm{border:3px solid var(--lv);background:#fff;border-radius:16px;padding:.15em .5em;text-align:left;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:.15em;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lm.on{border-color:var(--G);background:#f3fbf2}
+.lm .tap{font-size:.8em}
+.lex{display:flex;flex-wrap:wrap;gap:.3em .6em}.lex span{background:var(--G);color:#fff;border-radius:12px;padding:.05em .45em;font-weight:800}
 .tbox::placeholder{font-size:.55em;color:#9aa}
 .opts.c2{grid-template-columns:1fr 1fr}.opts.c3{grid-template-columns:1fr 1fr 1fr}.opts.c4{grid-template-columns:1fr 1fr}
 .opts.rows{grid-template-columns:1fr}
@@ -161,6 +172,7 @@ textarea.tbox{resize:none;overflow:hidden;line-height:1.3;white-space:pre-wrap;w
  .lrow{grid-template-columns:1fr 1.3fr auto;font-size:18px}
 }
 @media (max-width:480px){#hud .dots{display:none}}
+@media (max-width:760px){.actions{flex-wrap:nowrap;gap:6px}.actions .btn{font-size:16px;padding:.4em .6em;white-space:nowrap}.lrow{grid-template-columns:.8fr 2.2fr!important}.say.big{font-size:30px;padding:.05em .5em}}
 </style></head><body>
 <header><span class="flag" aria-hidden="true"></span><span class="brand">Exam Essentials – Writing</span><div id="hud"></div>
 <div class="sw"><button id="sp0" onclick="setRate(0)" title="slow">🐢</button><button id="sp1" onclick="setRate(1)">Normal</button></div></header>
@@ -179,24 +191,24 @@ const TW=[
  ['friend','🧑‍🤝‍🧑','a person you like'],
  ['teacher','👩‍🏫','a person who teaches you'],
  ['Include','✅','write about these points'],
- ['words','🔢','I + went + home = 3'],
- ['full sentences','✍️','I went to the shop.'],
+ ['words','🔢','I went home = three words','I went home is three words'],
  ['beginning','👋','Hi Sam,'],
  ['ending','👋','See you soon, Ali']];
-add({id:'tw',name:'Task <b>words</b>',plain:'Task words',emo:'🔤',ins:'Listen. Tap the meaning.',type:'mc',hear:true,
- items:TW.map(([w,e,m],i)=>({big:w,say:w,a:e+' '+m,opts:[e+' '+m,...pick(TW.filter((_,k)=>k!==i),2).map(x=>x[1]+' '+x[2])],sayA:m}))});
+add({id:'tw',name:'Task <b>words</b>',plain:'Task words',emo:'🔤',ins:'Listen. Tap the meaning.',type:'mc',hear:true,pics:true,
+ items:[...TW.map(([w,e,m,sp],i)=>({big:w,say:w,a:e+' '+m,opts:[e+' '+m,...pick(TW.filter((_,k)=>k!==i),2).map(x=>x[1]+' '+x[2])],sayA:sp||m})),
+  {big:'full sentences',say:'full sentences',ins:'Tap the full sentence.',a:'✍️ I went to the shop.',opts:['✍️ I went to the shop.','✍️ went shop','✍️ to the shop'],sayA:'I went to the shop.'}]});
 add({id:'qw',name:'Which <b>question word</b>?',plain:'Which question word?',emo:'❓',ins:'Read the point. Tap the question word.',type:'mc',
- learn:{h:'Every point is a question',rows:[['Where?','a place'],['When?','a day, a month, a year'],['Who?','a person'],['What?','a thing or an action'],['Why?','because …'],['How?','phone, text, bus …']]},
+ learn:{h:'Every point is a question',rows:[['Where?','a place',['in a shop','near the park']],['When?','a day, a month, a year',['on Monday','in May']],['Who?','a person',['my sister','my friend']],['What?','a thing or an action',['a blue coat','I cook']],['Why?','because …',['because it is cheap','because I like it']],['How?','phone, text, bus …',['by bus','call me']]]},
  items:[['where your sister lives','Where?'],['when the party is','When?'],['who you saw there','Who?'],['what you ate','What?'],['why you were late','Why?'],['how you got there','How?'],['where people can park','Where?'],['when you will arrive','When?'],['who can come','Who?'],['what you need','What?'],['why you need help','Why?'],['how I can contact you','How?']]
- .map(([q,a])=>({q:'• '+q,say:q,a,opts:[a,...pick(['Where?','When?','Who?','What?','Why?','How?'].filter(x=>x!==a),3)]}))});
+ .map(([q,a])=>({q:'• '+q,say:q,sayA:a,a,opts:[a,...pick(['Where?','When?','Who?','What?','Why?','How?'].filter(x=>x!==a),3)]}))});
 add({id:'pnf',name:'<b>Past</b>, <b>now</b> or <b>future</b>?',plain:'Past, now or future?',emo:'⏳',ins:'Read it. Tap the time.',type:'mc',fixed:true,
- learn:{h:'Past, now or future?',rows:[['⬅️ Past','went, was, bought, yesterday'],['⏺️ Now','is, live, like, every day'],['➡️ Future','will go, will have, tomorrow']]},
+ learn:{h:'Past, now or future?',rows:[['⬅️ Past','went, was, yesterday',['I went to the park.','It was cold.']],['⏺️ Now','is, live, like, every day',['I live in Bolton.','I like pizza.']],['➡️ Future','will, tomorrow',['I will see you.','We will have a party.']]]},
  items:[['where you went last weekend','Past'],['I went to the park.','Past'],['who you went with','Past'],['I bought a coat.','Past'],['where you live','Now'],['My sister lives in Leeds.','Now'],['what you like about it','Now'],['It is very big.','Now'],['what you will bring','Future'],['I will see you on Friday.','Future'],['what you will do there','Future'],['We will have pizza.','Future']]
- .map(([q,a])=>({q:/[.?]$/.test(q)?q:'• '+q,say:q,a,opts:['Past','Now','Future']}))});
+ .map(([q,a])=>({q:/[.?]$/.test(q)?q:'• '+q,say:q,sayA:a,a,opts:['Past','Now','Future']}))});
 
 /* ---------- Block 2: Verbs ---------- */
 add({id:'vb',name:'Now → <b>past</b> verbs',plain:'Now → past verbs',emo:'🔁',ins:'Tap the past verb.',type:'mc',
- learn:{h:'My verbs: now and past',rows:[['is · are','was · were'],['go · get up','went · got up'],['have · eat','had · ate'],['buy · see','bought · saw'],['come','came'],['live · work · start','lived · worked · started']]},
+ learn:{h:'My verbs: now and past',rows:[['is · are','was · were',['It was cold.','They were at home.']],['go · get up','went · got up',['I went home.','I got up at 7.']],['have · eat','had · ate',['I had tea.','I ate rice.']],['buy · see','bought · saw',['I bought milk.','I saw my friend.']],['come','came',['My friend came.','They came at 6.']],['live · work · start','lived · worked · started',['I lived in Leeds.','I worked in a shop.']]]},
  items:[
  ['It is sunny today.','Yesterday, it ___ cold.','was',['is','were']],
  ['My children are at school.','Yesterday, they ___ at home.','were',['are','was']],
@@ -212,18 +224,18 @@ add({id:'vb',name:'Now → <b>past</b> verbs',plain:'Now → past verbs',emo:'�
  ['Lessons start at 9.','Yesterday, the lesson ___ at 10.','started',['start','starts']]
  ].map(([a,b,v,o])=>({pre:a,q:b,say:b.replace('___',v),a:v,opts:[v,...o]}))});
 add({id:'yt',name:'<b>Yesterday</b> or <b>tomorrow</b>?',plain:'Yesterday or tomorrow?',emo:'📅',ins:'Look at the verb. Tap the word.',type:'mc',fixed:true,
- learn:{h:'Yesterday or tomorrow?',rows:[['Yesterday','past: I had · I went · I saw'],['Tomorrow','will + verb: I will have · I will go'],['At the start','Capital letter: Yesterday I …']]},
+ learn:{h:'Yesterday or tomorrow?',rows:[['Yesterday','past: had · went · saw',['Yesterday I had soup.','I went home yesterday.']],['Tomorrow','will + verb',['Tomorrow I will go to the bank.','I will see you tomorrow.']],['At the start','Capital letter',['Yesterday I …','Tomorrow I …']]]},
  items:[['___ I had eggs for breakfast.','Y'],['I will go to the bank ___.','T'],['___ we will have a party.','T'],['My brother came to my flat ___.','Y'],['___ I worked at the café.','Y'],['I will see my teacher ___.','T'],['It was very hot ___.','Y'],['___ I will buy a new bag.','T'],['___ the shop was very busy.','Y'],['We will eat pizza ___.','T']]
  .map(([q,yt])=>{const st=q.startsWith('___');const w=yt==='Y'?'yesterday':'tomorrow';const cap=x=>st?x[0].toUpperCase()+x.slice(1):x;const a=cap(w);return {q,say:q.replace('___',a),a,opts:[cap('yesterday'),cap('tomorrow')]}})});
 add({id:'can',name:'<b>can</b> + verb',plain:'can + verb',emo:'🧩',ins:'Tap the right verb.',type:'mc',
- learn:{h:'can + verb',rows:[['can come ✔','can came ✘'],['can help ✔','can helps ✘'],['Can you …?','Can you come?']]},
+ learn:{h:'can + verb',rows:[['can come ✔','can came ✘',['My sister can come.','Can you come?']],['can help ✔','can helps ✘',['I can help you.','Can you help me?']],['Can you …?','a question',['Can you come?','Can you call me?']]]},
  items:[['My sister can ___ to the party.','come',['came','comes']],['Can you ___ me on Friday?','help',['helped','helps']],['You can ___ your children.','bring',['brought','brings']],['I can ___ you at 6 o’clock.','see',['saw','sees']],['You can ___ me on 07700 900123.','call',['called','calls']],['We can ___ pizza at the party.','eat',['ate','eats']],['Can you ___ to my flat?','come',['came','comes']],['My brother can ___ the food.','cook',['cooked','cooks']]]
  .map(([q,a,o])=>({q,say:q.replace('___',a),a,opts:[a,...o]}))});
 
 /* ---------- Block 3: Sentences ---------- */
 const WO=(t,c,alts,qm)=>({tiles:t,cols:c,alts:[t.map((_,i)=>i),...(alts||[])],qm});
 add({id:'wo',name:'Word <b>order</b>',plain:'Word order',emo:'🧱',ins:'Tap the words in order.',type:'order',
- learn:{h:'An English sentence',rows:[['Who?','I · My sister · We'],['Doing?','went · works · will have'],['What?','a blue coat · pizza'],['Where?','in a shop · to the park'],['When?','on Saturday · yesterday']]},
+ learn:{h:'An English sentence',rows:[['Who?','a person',['I','My sister']],['Doing?','the verb',['went','works']],['What?','a thing',['a blue coat','pizza']],['Where?','a place',['in a shop','to the park']],['When?','a time',['on Saturday','yesterday']]]},
  items:[
   WO(['my brother','works','in a big shop'],['who','verb','where']),
   WO(['I','saw','my friend','yesterday'],['who','verb','what','when'],[[3,0,1,2]]),
@@ -246,7 +258,7 @@ add({id:'sc',name:'My <b>spelling</b> words',plain:'My spelling words',emo:'🔤
 add({id:'st',name:'Type my <b>spelling</b> words',plain:'Type my spelling words',emo:'⌨️',ins:'Listen. Type the word.',type:'typeword',
  items:SP.map(([w,s])=>({q:s,a:w,say:w,sayA:s.replace('___',w).replace(/,$/,'')}))});
 add({id:'be',name:'<b>Beginnings</b> and <b>endings</b>',plain:'Beginnings and endings',emo:'👋',ins:'Read. Tap the right one.',type:'mc',
- learn:{h:'Beginnings and endings',rows:[['📝 A note to a friend','Hi Ben, … See you soon, Ali'],['📧 An email to a teacher','Dear Mrs Khan, … Best wishes, Ali']]},
+ learn:{h:'Beginnings and endings',rows:[['📝 A note to a friend','Hi … See you soon,',['Hi Ben,','See you soon, Ali']],['📧 An email to a teacher','Dear … Best wishes,',['Dear Mrs Khan,','Best wishes, Ali']]]},
  items:[
   ['📝 A note to a friend. Beginning?','Hi Ben,',['Dear Mrs Khan,','See you soon,']],
   ['📝 A note to a friend. Ending?','See you soon,',['Dear Ben,','Best wishes, Mrs']],
@@ -258,7 +270,7 @@ add({id:'be',name:'<b>Beginnings</b> and <b>endings</b>',plain:'Beginnings and e
   ['Which is right?','See you soon,',['see you son','See you Soon']]
  ].map(([q,a,o])=>({q,say:q.replace(/^\S+\s/,''),a,opts:[a,...o]}))});
 add({id:'cf',name:'<b>Capital</b> and <b>full stop</b>',plain:'Capital and full stop',emo:'✏️',ins:'Tap the right sentence.',type:'mc',rows:true,
- learn:{h:'Every sentence',rows:[['Capital at the start','I · My · We · It'],['Full stop at the end','… park.'],['No capitals in the middle','weNt ✘ · went ✔']]},
+ learn:{h:'Every sentence',rows:[['Capital','at the start',['I went home.','My sister is kind.']],['Full stop .','at the end',['It is big.','I like it.']],['No capitals','in the middle',['went ✔ weNt ✘','near ✔ neAr ✘']]]},
  items:[['I went to the park.','i went to the park.','I went to the park'],['My sister is very kind.','my sister is very kind','My Sister is very kind.'],['We will have a party.','We wilL have a party.','we will have a party'],['It is near the shop.','It is neAr the shop.','it is near the shop'],['I bought a red bag.','I bought a red bag','I Bought a red bag.'],['The food was very good.','the food was very good.','The food was veRy good.'],['I like it because it is cheap.','I like it Because it is cheap.','i like it because it is cheap'],['My teacher is Mrs Khan.','My teacher is mrs khan.','my teacher is Mrs Khan']]
  .map(([a,...o])=>({q:'Which is right?',say:'Which is right?',sayA:a,a,opts:[a,...o]}))});
 
@@ -305,16 +317,17 @@ function bestVoice(){try{if(_VC)return _VC;const all=speechSynthesis.getVoices()
 try{speechSynthesis.onvoiceschanged=()=>{_VC=null;bestVoice()}}catch(e){}
 function clean(t){return String(t).replace(/_+/g,' … ').replace(/[•✘✔→|+=]/g,' ').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu,' ')
  .replace(/\b([A-Z]{2,})\b/g,m=>m.toLowerCase()).replace(/…/g,' ').replace(/07700 900123/g,'0 7 7 0 0, 9 0 0, 1 2 3').replace(/\s{2,}/g,' ').trim()}
-function speak(t){try{const txt=clean(t);if(!txt)return;const go=()=>{const u=new SpeechSynthesisUtterance(txt);const v=bestVoice();if(v){u.voice=v;u.lang=String(v.lang).replace('_','-')}else u.lang='en-GB';u.rate=[0.65,0.9][RATE];speechSynthesis.speak(u)};
- if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go()}catch(e){}}
+function speak(t){try{const txt=clean(t);if(!txt)return;clearTimeout(speak._t);const go=()=>{const u=new SpeechSynthesisUtterance(txt);window._utt=u;const v=bestVoice();if(v){u.voice=v;u.lang=String(v.lang).replace('_','-')}else u.lang='en-GB';u.rate=[0.65,0.9][RATE];u.onend=()=>{if(window._utt===u)window._utt=null};speechSynthesis.resume();speechSynthesis.speak(u)};
+ if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();speak._t=setTimeout(go,180)}else go()}catch(e){}}
 function setRate(r){RATE=r;[0,1].forEach(i=>$('sp'+i).classList.toggle('on',i===r))}
-const SAYS=[];function sayB(t,cls){SAYS.push(t);return `<button class="say ${cls||''}" onclick="event.stopPropagation();speak(SAYS[${SAYS.length-1}])" aria-label="listen">🔊</button>`}
+const attr=t=>String(t).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+function sayB(t,cls){return `<button class="say ${cls||''}" data-say="${attr(t)}" onclick="event.stopPropagation();speak(this.dataset.say)" aria-label="listen">🔊</button>`}
 let _AC=null;function ac(){try{if(!_AC)_AC=new (window.AudioContext||window.webkitAudioContext)();if(_AC.state==='suspended')_AC.resume();return _AC}catch(e){return null}}
 function tone(c,f,t0,d,type,vol,f2){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,c.currentTime+t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,c.currentTime+t0+d);g.gain.setValueAtTime(0.0001,c.currentTime+t0);g.gain.exponentialRampToValueAtTime(vol,c.currentTime+t0+0.02);g.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+t0+d);o.connect(g);g.connect(c.destination);o.start(c.currentTime+t0);o.stop(c.currentTime+t0+d+0.05)}
 function sfx(ok){const c=ac();if(!c)return;try{if(ok){tone(c,523.25,0,0.16,'triangle',0.25);tone(c,659.25,0.09,0.16,'triangle',0.25);tone(c,783.99,0.18,0.32,'triangle',0.28)}else{tone(c,220,0,0.22,'square',0.08,180);tone(c,165,0.2,0.35,'square',0.08,120)}}catch(e){}}
 
 /* ---- screen helpers ---- */
-function frame(inner,acts){SAYS.length=0;main.innerHTML=inner+`<div class="actions" id="act">${acts||''}</div>`;bar();requestAnimationFrame(fitAll)}
+function frame(inner,acts){main.innerHTML=inner+`<div class="actions" id="act">${acts||''}</div>`;bar();requestAnimationFrame(fitAll)}
 function setActs(h){$('act').innerHTML=h;requestAnimationFrame(fitAll)}
 function blockOf(pid){return BLOCKS.findIndex(b=>b[3].includes(pid))}
 function hud(){const b=S.block!=null?BLOCKS[S.block]:null;
@@ -350,9 +363,12 @@ function intro(pid){try{speechSynthesis.cancel()}catch(e){}const p=part(pid);S.p
  frame(`<div class="card pintro"><div class="pgroup"><span class="emo">${p.emo}</span><div><div class="pnum">Part ${p.num} of ${P.length}${p.stretch?' · ⭐ Stretch':''}</div><div class="pname">${p.name}</div></div></div>
  <div class="pins">${esc(p.ins)} ${sayB(p.ins)}</div><div class="pcount">${p.items.length} questions · 1 point each</div></div>`,
  `<button class="btn sec" onclick="blocksMenu()">☰ Blocks</button>${p.learn?`<button class="btn sec" onclick="learn('${pid}')">💡 Help</button>`:''}<button class="btn lv" onclick="${p.learn&&!S.log[pid]?`learn('${pid}')`:`begin('${pid}')`}">Start ▶</button>`)}
-function learn(pid){const p=part(pid),L=p.learn;S.run=false;
- frame(`<div class="card learn qc"><h2>💡 ${esc(L.h)}</h2>${L.rows.map(([l,r])=>`<div class="lrow"><span class="l">${esc(l)}</span><span class="r">${esc(r)}</span>${sayB(l+'. '+r)}</div>`).join('')}</div>`,
- `<button class="btn sec" onclick="intro('${pid}')">⬅ Back</button><button class="btn lv" onclick="begin('${pid}')">Start ▶</button>`)}
+function learn(pid){const p=part(pid),L=p.learn;S.run=false;hud();
+ frame(`<div class="card learn qc"><h2>💡 ${esc(L.h)}</h2><div class="instr">Tap a box. See 2 examples. ${sayB('Tap a box. See 2 examples.')}</div>${L.rows.map(([l,r,ex],k)=>`<div class="lrow"><span class="l">${esc(l)}</span><button class="lm" data-k="${k}"><span class="mm">${esc(r)} <span class="tap">👆</span></span><span class="lex hide">${(ex||[]).map(x=>`<span>${esc(x)}</span>`).join('')}</span></button></div>`).join('')}</div>`,
+ `<button class="btn sec" onclick="intro('${pid}')">⬅ Back</button><button class="btn sec" id="allx">👀 All examples</button><button class="btn lv" onclick="begin('${pid}')">Start ▶</button>`);
+ const open=(b,talk)=>{const k=+b.dataset.k,[l,r,ex]=L.rows[k];b.querySelector('.lex').classList.remove('hide');b.querySelector('.tap').classList.add('hide');b.classList.add('on');if(talk)speak(l+'. '+r+'. '+(ex||[]).join('. '));requestAnimationFrame(fitLearn)};
+ document.querySelectorAll('.lm').forEach(b=>b.onclick=()=>open(b,true));$('allx').onclick=()=>document.querySelectorAll('.lm').forEach(b=>open(b,false));requestAnimationFrame(fitLearn)}
+function fitLearn(){const c=document.querySelector('.card.learn');if(!c)return;let f=Math.min(innerHeight*0.065,innerWidth*(innerWidth<760?0.06:0.035),52);c.style.setProperty('--lf',f+'px');while(f>13&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.setProperty('--lf',f+'px')}}
 function begin(pid){const p=part(pid);S.pid=pid;S.i=0;S.sc=0;S.order=shuffle(p.items.map((_,i)=>i));S.plog=[];S.run=true;delete S.done[pid];save();show()}
 function resume(){const c=S.cur;if(!c){blocksMenu();return}S.pid=c.pid;S.i=c.i;S.sc=c.sc;S.order=c.order;S.plog=c.log||[];S.run=true;S.block=blockOf(c.pid);show()}
 
@@ -364,16 +380,17 @@ function nextBtn(){setActs(`<button class="btn lv" id="nx" onclick="next()">Next
 function next(){const p=part(S.pid);if(S.i>=p.items.length-1){partDone();return}S.i++;show()}
 function gapHTML(q,fill,cls){return esc(q).replace('___',`<span class="gap ${cls||''}" id="gp">${fill?esc(fill):'?'}</span>`)}
 function rMC(p,it){const o=p.fixed?it.opts.slice():shuffle(it.opts.slice());
- const rows=p.rows||o.some(x=>x.length>18);const cls=rows?'rows':o.length===2?'c2':o.length===3?'c3':'c4';
+ const rows=!p.pics&&(p.rows||o.some(x=>x.length>18));const cls=p.pics?'c3 pics':rows?'rows':o.length===2?'c2':o.length===3?'c3':'c4';const ins=it.ins||p.ins;
+ const EM=/^(\p{Extended_Pictographic}[\u200d\ufe0f\p{Extended_Pictographic}]*)\s+/u;const lab=x=>{const m=p.pics&&x.match(EM);return m?`<span class="e">${m[1]}</span><span class="t">${esc(x.slice(m[0].length))}</span>`:`<span class="t">${esc(x)}</span>`};
  const qhtml=it.big?`<div class="q" id="qt" data-big="1">${esc(it.big)}</div>`:`${it.pre?`<div class="q" id="qp" style="color:var(--muted)">${esc(it.pre)}</div>`:''}<div class="q" id="qt">${gapHTML(it.q)}</div>`;
  const listen=p.hear?`<button class="say big" onclick="speak(${JSON.stringify(it.say).replace(/"/g,'&quot;')})">🔊</button>`:`<div>${it.noQsay?'':sayB(it.q.includes('___')?it.q.replace('___','…'):it.say||it.q)}</div>`;
- frame(`<div class="card qc" style="flex:1 1 0">${p.hear?listen+qhtml:qhtml+listen}</div>
- <div class="opts ${cls}" id="op">${o.map((x,k)=>`<button class="opt" data-k="${k}"><span class="t">${esc(x)}</span><span class="ospk" onclick="event.stopPropagation();speak(${JSON.stringify(x).replace(/"/g,'&quot;')})">🔊</span></button>`).join('')}</div>`);
+ frame(`<div class="card qc" style="flex:1 1 0"><div class="instr">${esc(ins)} ${sayB(ins)}</div>${p.hear?listen+qhtml:qhtml+listen}</div>
+ <div class="opts ${cls}" id="op">${o.map((x,k)=>`<button class="opt" data-k="${k}">${lab(x)}<span class="ospk" data-say="${attr(x)}" onclick="event.stopPropagation();speak(this.dataset.say)">🔊</span></button>`).join('')}</div>`);
  if(p.hear)setTimeout(()=>speak(it.say),250);
  document.querySelectorAll('#op .opt').forEach(b=>b.onclick=()=>{if(S.lock)return;const g=o[+b.dataset.k],ok=g===it.a;
   document.querySelectorAll('#op .opt').forEach(x=>{x.disabled=true;if(o[+x.dataset.k]===it.a)x.classList.add('ok')});if(!ok)b.classList.add('no');
   const gp=$('gp');if(gp){gp.textContent=it.a;gp.className='gap ok'}
-  sfx(ok);scoreIt(ok,it.big||it.q,g,it.a);setTimeout(()=>speak(it.sayA||it.say||it.a),ok?350:700);nextBtn()})}
+  sfx(ok);scoreIt(ok,it.big||it.q,g,it.a);setTimeout(()=>speak(it.sayA||it.say||it.a),ok?800:1000);nextBtn()})}
 
 const COLS={who:'who',verb:'verb',what:'what',where:'where',when:'when'};
 function capFirst(s){return s.charAt(0).toUpperCase()+s.slice(1)}
@@ -388,7 +405,7 @@ function rOrder(p,it){const n=it.tiles.length;let pool=shuffle([...Array(n).keys
  <div class="line" id="ln"></div><div class="pool" id="pl"></div><div id="rt"></div></div>`,`<button class="btn sec" id="ud">↶ Undo</button>`);
  $('ud').onclick=()=>{picked.pop();draw()};draw();
  function check(){const ok=it.alts.some(a=>a.join()===picked.join());const right=sentence(it.tiles,it.alts[0],it.qm);$('ln').classList.add(ok?'ok':'no');
-  if(!ok)$('rt').innerHTML=`<div class="right">✔ ${esc(right)}</div>`;sfx(ok);scoreIt(ok,'Word order: '+right,sentence(it.tiles,picked,it.qm),right);setTimeout(()=>speak(ok?sentence(it.tiles,picked,it.qm):right),300);nextBtn()}}
+  if(!ok)$('rt').innerHTML=`<div class="right">✔ ${esc(right)}</div>`;sfx(ok);scoreIt(ok,'Word order: '+right,sentence(it.tiles,picked,it.qm),right);setTimeout(()=>speak(ok?sentence(it.tiles,picked,it.qm):right),800);nextBtn()}}
 
 function rType(p,it){let wrong=false;
  frame(`<div class="card qc" style="justify-content:space-evenly">${it.say?`<button class="say big" onclick="speak(${JSON.stringify(it.say).replace(/"/g,'&quot;')})">🔊</button>`:`<div class="instr">${esc(p.ins)} ${sayB(p.ins)}</div>`}
@@ -399,9 +416,9 @@ function rType(p,it){let wrong=false;
  const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[’']/g,"'").toLowerCase();
  const go=()=>{const g=tb.value;if(!g.trim())return;
   if(!S.lock){const ok=norm(g)===norm(it.a);sfx(ok);scoreIt(ok,it.q.replace('___','…'),g.trim(),it.a);const gp=$('gp');
-   if(ok){tb.classList.add('ok');tb.readOnly=true;gp.textContent=it.a;gp.className='gap ok';setTimeout(()=>speak(it.sayA),300);nextBtn();return}
+   if(ok){tb.classList.add('ok');tb.readOnly=true;gp.textContent=it.a;gp.className='gap ok';setTimeout(()=>speak(it.sayA),800);nextBtn();return}
    wrong=true;$('fx').innerHTML=`<span class="x">${esc(g.trim())}</span> → <span class="v">${esc(it.a)}</span> ${sayB(it.a)}`;tb.value='';tb.placeholder='Type it again';setTimeout(()=>speak(it.a),600);tb.focus();$('ck').textContent='Check again ✔';return}
-  if(norm(g)===norm(it.a)){tb.classList.add('ok');tb.readOnly=true;const gp=$('gp');gp.textContent=it.a;gp.className='gap ok';sfx(true);setTimeout(()=>speak(it.sayA),300);nextBtn()}else{tb.value='';sfx(false);tb.focus()}};
+  if(norm(g)===norm(it.a)){tb.classList.add('ok');tb.readOnly=true;const gp=$('gp');gp.textContent=it.a;gp.className='gap ok';sfx(true);setTimeout(()=>speak(it.sayA),800);nextBtn()}else{tb.value='';sfx(false);tb.focus()}};
  $('ck').onclick=go;tb.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}}}
 
 function rWrite(p,it){
@@ -430,8 +447,8 @@ function partDone(){const p=part(S.pid),mx=p.items.length,sc=S.sc,r=ragOf(sc,mx)
 
 /* ---- make text as big as possible, always on one line in answer buttons ---- */
 function fitAll(){document.querySelectorAll('#op').forEach(g=>{const bs=[...g.querySelectorAll('.opt')];let best=999;
-  bs.forEach(b=>{const t=b.querySelector('.t');const W=b.clientWidth-(parseFloat(getComputedStyle(b).paddingLeft)+parseFloat(getComputedStyle(b).paddingRight)),H=b.clientHeight;let f=Math.min(H*0.6,150);t.style.fontSize=f+'px';while(f>14&&(t.scrollWidth>W||t.scrollHeight>H*.9)){f-=2;t.style.fontSize=f+'px'}best=Math.min(best,f)});
-  bs.forEach(b=>b.querySelector('.t').style.fontSize=best+'px')});
+  bs.forEach(b=>{const t=b.querySelector('.t');const W=b.clientWidth-(parseFloat(getComputedStyle(b).paddingLeft)+parseFloat(getComputedStyle(b).paddingRight)),H=b.clientHeight;const pic=b.classList.contains('pics')||g.classList.contains('pics');const e=b.querySelector('.e');if(e)e.style.fontSize=Math.min(H*.32,110)+'px';let f=Math.min(pic?H*.34:H*0.6,150);t.style.fontSize=f+'px';while(f>14&&(t.scrollWidth>W||t.scrollHeight>H*(pic?.45:.9))){f-=2;t.style.fontSize=f+'px'}best=Math.min(best,f)});
+  if(!g.classList.contains('pics'))bs.forEach(b=>b.querySelector('.t').style.fontSize=best+'px')});
  const qt=$('qt');if(qt){const c=qt.closest('.card');const big=qt.dataset.big==='1';let f=big?Math.min(innerHeight*.12,innerWidth*.1,120):Math.min(innerHeight*.085,innerWidth*.06,80);qt.style.fontSize=f+'px';
   while(f>16&&(c.scrollHeight>c.clientHeight+1||qt.scrollWidth>qt.clientWidth+1)){f-=2;qt.style.fontSize=f+'px'}}
  const m=main;let z=1;m.querySelectorAll('.card').forEach(c=>{if(c.classList.contains('res'))return;while(c.scrollHeight>c.clientHeight+2&&z>.5){z-=.05;[...c.children].forEach(k=>k.style.zoom=z)}})}
