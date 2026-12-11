@@ -71,10 +71,10 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10p
 .opts.pics .opt .e{line-height:1}
 .opts.pics{flex:1.6 1 0}
 .learn{justify-content:space-evenly;gap:1vh}
-.card.learn .instr{font-size:calc(var(--lf,30px)*.65)}
+.card.learn .instr{font-size:calc(var(--lf,30px)*.75)}
 .card.learn h2{font-size:calc(var(--lf,30px)*1.05)}
-.lrow{display:grid!important;grid-template-columns:.9fr 2.2fr!important;max-height:none!important;font-size:var(--lf,30px)!important;padding:.5vh 1vw!important;gap:1.5vw!important;flex:1 1 auto!important;min-height:min-content!important}
-.lm{border:3px solid var(--lv);background:#fff;border-radius:16px;padding:.15em .5em;text-align:left;font-weight:700;display:flex;flex-direction:column;align-items:flex-start;gap:.15em;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.lrow{display:grid!important;grid-template-columns:auto 1fr!important;max-height:none!important;font-size:var(--lf,30px)!important;padding:.5vh 1vw!important;gap:1.5vw!important;flex:1 1 auto!important;min-height:min-content!important}
+.lm{border:3px solid var(--lv);background:#fff;border-radius:16px;padding:.1em .5em;text-align:left;font-weight:700;display:flex;flex-direction:row;flex-wrap:wrap;align-items:center;gap:.2em .7em;box-shadow:0 4px 0 rgba(0,0,0,.12);height:100%}
 .lm.on{border-color:var(--G);background:#f3fbf2}
 .lm .tap{font-size:.8em}
 .lex{display:flex;flex-wrap:wrap;gap:.3em .6em}.lex span{background:var(--G);color:#fff;border-radius:12px;padding:.05em .45em;font-weight:800}
@@ -109,7 +109,7 @@ main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding:10p
 .learn{justify-content:space-evenly;gap:1.2vh}
 .learn h2{margin:0;font-size:clamp(24px,5.5vh,56px);color:var(--lv)}
 .lrow{display:grid;grid-template-columns:1fr 1.4fr auto;align-items:center;gap:2vw;width:100%;flex:1 1 0;min-height:0;max-height:16vh;background:#f6f3ec;border-radius:18px;padding:.5vh 2vw;font-size:clamp(18px,min(5vh,3.6vw),50px);text-align:left}
-.lrow .l{font-weight:900;color:var(--lv)}.lrow .r{font-weight:600}
+.lrow .l{font-weight:900;color:var(--lv);min-width:4.2em}.lrow .r{font-weight:600}
 /* blocks menu */
 .pmenu{justify-content:flex-start;gap:1.5vh}
 .pmenu .q{font-size:clamp(22px,4.5vh,44px)}
@@ -368,7 +368,7 @@ function learn(pid){const p=part(pid),L=p.learn;S.run=false;hud();
  `<button class="btn sec" onclick="intro('${pid}')">⬅ Back</button><button class="btn sec" id="allx">👀 All examples</button><button class="btn lv" onclick="begin('${pid}')">Start ▶</button>`);
  const open=(b,talk)=>{const k=+b.dataset.k,[l,r,ex]=L.rows[k];b.querySelector('.lex').classList.remove('hide');b.querySelector('.tap').classList.add('hide');b.classList.add('on');if(talk)speak(l+'. '+r+'. '+(ex||[]).join('. '));requestAnimationFrame(fitLearn)};
  document.querySelectorAll('.lm').forEach(b=>b.onclick=()=>open(b,true));$('allx').onclick=()=>document.querySelectorAll('.lm').forEach(b=>open(b,false));requestAnimationFrame(fitLearn)}
-function fitLearn(){const c=document.querySelector('.card.learn');if(!c)return;let f=Math.min(innerHeight*0.065,innerWidth*(innerWidth<760?0.06:0.035),52);c.style.setProperty('--lf',f+'px');while(f>13&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.setProperty('--lf',f+'px')}}
+function fitLearn(){const c=document.querySelector('.card.learn');if(!c)return;let f=Math.min(innerHeight*0.085,innerWidth*(innerWidth<760?0.06:0.045),72);c.style.setProperty('--lf',f+'px');while(f>13&&c.scrollHeight>c.clientHeight+1){f-=1;c.style.setProperty('--lf',f+'px')}}
 function begin(pid){const p=part(pid);S.pid=pid;S.i=0;S.sc=0;S.order=shuffle(p.items.map((_,i)=>i));S.plog=[];S.run=true;delete S.done[pid];save();show()}
 function resume(){const c=S.cur;if(!c){blocksMenu();return}S.pid=c.pid;S.i=c.i;S.sc=c.sc;S.order=c.order;S.plog=c.log||[];S.run=true;S.block=blockOf(c.pid);show()}
 
