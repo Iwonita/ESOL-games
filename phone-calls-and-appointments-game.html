@@ -318,13 +318,14 @@ textarea.tbox{flex:none;resize:none;overflow:hidden;line-height:1.3;white-space:
 
 /* 16 Dec 2026 – bigger words on phones + illustrations */
 #line{flex:none!important;height:auto!important;max-height:none!important}
+.sayfb{font-size:24px!important;padding:.25em .6em!important;flex:none}
 .sayi{font-size:.8em!important;padding:.1em .6em!important;vertical-align:middle}
 .ipic{max-width:80%;max-height:46vh;min-height:0;object-fit:contain;border-radius:18px;flex:0 1 auto}
 .lpic{max-width:90%;max-height:26vh;object-fit:contain;border-radius:16px}
 .emo .epic{height:1em;max-width:100%;object-fit:contain;display:block;margin:auto;border-radius:.06em}
 @media (max-width:760px){
  main{padding-bottom:4px!important}
- .actions{min-height:54px!important}.actions .btn{font-size:20px!important;padding:.4em .7em!important}.actions .btn:nth-child(1):nth-last-child(3),.actions .btn:nth-child(1):nth-last-child(3)~.btn{font-size:17.5px!important;padding:.45em .5em!important}.actions .fb{font-size:19px!important;line-height:1.15;min-width:0}
+ .actions{min-height:54px!important}.actions .btn{font-size:20px!important;padding:.4em .7em!important}.actions>.btn:nth-child(1):nth-last-child(3),.actions>.btn:nth-child(1):nth-last-child(3)~.btn{font-size:17.5px!important;padding:.45em .5em!important}.actions .fb{font-size:19px!important;line-height:1.15;min-width:0}
  .opts.n3:not(.big){height:41vh!important}.card .opts{max-height:none!important}
  .lpic{max-height:15vh}.ipic{max-height:34vh}
  .q.intro{font-size:32px!important}.instr.bigi{font-size:23px!important}
@@ -511,7 +512,7 @@ let RATE=1;
 function bestVoice(){try{const all=speechSynthesis.getVoices();if(bestVoice.v&&all.includes(bestVoice.v))return bestVoice.v;const bad=/albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|fred|junior|ralph|kathy|eloquence|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley/i;let vs=all.filter(v=>/^en[-_]GB/i.test(v.lang)&&!bad.test(v.name));if(!vs.length)vs=all.filter(v=>/^en/i.test(v.lang)&&!bad.test(v.name));if(!vs.length)vs=all.filter(v=>/^en/i.test(v.lang));const sc=v=>(/natural/i.test(v.name)?100:0)+(/neural/i.test(v.name)?90:0)+(/premium/i.test(v.name)?60:0)+(/online/i.test(v.name)?50:0)+(/enhanced/i.test(v.name)?45:0)+(/google/i.test(v.name)?40:0)+(/sonia|libby|serena|kate|daniel|stephanie|arthur|martha|hazel|female/i.test(v.name)?5:0)+(/^en[-_]GB/i.test(v.lang)?20:0)+(v.default?2:0);const b=vs.sort((a,b)=>sc(b)-sc(a))[0];if(b)bestVoice.v=b;return b}catch(e){}}
 try{speechSynthesis.onvoiceschanged=()=>speechSynthesis.getVoices()}catch(e){}
 function voice(){return bestVoice()}
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g,' … ').replace(/[✘✔→●○↔|]/g,' ').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu,' ').replace(/\s{2,}/g,' ').trim().replace(/\([^)]*\)/g,''));u.lang='en-GB';u.rate=[0.65,0.9][RATE];const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(String(t).replace(/_+/g,' … ').replace(/[✘✔→●○↔|]/g,' ').replace(/\p{Extended_Pictographic}|\u200d|\ufe0f/gu,' ').replace(/\s{2,}/g,' ').trim().replace(/\([^)]*\)/g,''));u.lang='en-GB';u.rate=[0.6,0.8][RATE];const v=voice();if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 function setRate(r){RATE=r;[0,1].forEach(i=>$('sp'+i).classList.toggle('on',i===r))}
 const sayB=(t,l='🔊')=>`<button class="say" onclick='speak(${JSON.stringify(t).replace(/'/g,"&#39;")})'>${l}</button>`;
 const parts=()=>GAME[S.level];const cur=()=>parts()[S.queue[S.qi]];
@@ -553,7 +554,7 @@ function show(){S.lock=false;const p=cur(),it=p.items[S.order[S.item]];hud();
  const t=p.type==='mixed'?it.kind:p.type;NOSPK=(t==='letters'||t==='gaps');({gaps:rGaps,mcq:rMCQ,letters:rLetters,caps:rCaps,punct:rPunct,order:rOrder,reading:rReading,scene:rScene,write:rWrite})[t](p,it)}
 function score(ok,q,given,right){const p=cur();S.log[p.id].push({q,given,right,ok});if(ok)S.res[p.id]=(S.res[p.id]||0)+1;else S.res[p.id]=S.res[p.id]||0}
 function after(ok,right){const last=S.item>=cur().items.length-1;
- setActions(`<span class="fb ${ok?'ok':'no'}">${ok?'✅ Correct!':'❌ Answer: '+esc(right)}</span><button class="btn" id="nx">${last?'Finish part ✔':'Next ▶'}</button>`);
+ setActions(`<span class="fb ${ok?'ok':'no'}">${ok?'✅ Correct!':'❌ Answer: '+esc(right)}</span><button class="say sayfb" aria-label="Listen again and say it" onclick="speak(window._last)">🔊</button><button class="btn" id="nx">${last?'Finish part ✔':'Next ▶'}</button>`);
  $('nx').onclick=()=>{if(last)partDone();else{S.item++;show()}};$('nx').focus()}
 function partDone(){const p=cur(),sc=S.res[p.id]||0,mx=p.items.length,r=ragOf(sc,mx);S.res[p.id]=sc;hud();
  frame(`<div class="card"><div class="q">${esc(p.name)} – finished!</div><div class="bigrag ${r}">${sc} / ${mx}  ${RN[r]}</div><div class="instr">${r==='G'?'Great work!':r==='A'?'Good – check your mistakes at the end.':'You will see a mini lesson and try again at the end.'}</div></div>`);
@@ -567,7 +568,7 @@ function rMCQ(p,it){const m=opts(it.opts,it.a,(ok,g)=>{score(ok,it.q.includes('_
  const vis=it.emo?emoH(it):it.pic?`<img class="pic" src="${IMG[it.pic]}" alt="">`:it.clock?`<div class="vis">${clock(...it.clock)}</div>`:'';
  const qh=`<div class="q ${vis?'mid':'huge'}">${mk(esc(it.q)).replace('___','<u>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</u>')} ${vis&&!(window.hasVoice&&hasVoice(it.q))?'':sayB(it.q)}</div>`;
  if(it.clock){frame(`<div class="split"><div class="card">${vis}${qh}</div>${m.html.replace(/class="opts[^"]*"/,'class="opts sq"')}</div>`)}
- else if(vis){frame(`<div class="card pc">${vis}${qh}</div>${m.html}`);if(it.pic||(/^(vocab|colloc)/.test(p.id)))setTimeout(()=>{if(!S.lock)speak(it.q)},250)}
+ else if(vis){frame(`<div class="card pc">${vis}${qh}</div>${m.html}`);if(it.pic||(/^(vocab|colloc|safe|st3|ttype)/.test(p.id)))setTimeout(()=>{if(!S.lock)speak(it.q)},250)}
  else{frame(`<div class="card cq">${qh}</div>${m.html.replace('class="opts','class="opts big')}`);fitQ()}
  m.bind()}
 function fitQ(){const q=document.querySelector('.card.cq .q');if(!q)return;const c=q.parentElement;const long=document.querySelector('.opts.long');
@@ -887,7 +888,7 @@ orderOK=function(got,right){if(_orderOK1(got,right))return true;try{return altOr
    bs.forEach(b=>{const sp=b.querySelector('span');if(sp)sp.style.setProperty('font-size',best+'px','important')})});
   document.querySelectorAll('#main .keys .opt span').forEach(x=>x.style.setProperty('font-size','58px','important'))};
  const _e=eqRead;eqRead=function(){if(!ph())return _e();const q=document.querySelector('#rd .card .q');if(q&&q.offsetParent){q.style.setProperty('font-size','27px','important');fitOpts()}};
- const _t=fitText;fitText=function(){if(!ph())return _t();const el=document.querySelector('#rd .text');if(!el||!el.offsetParent)return eqRead();el.classList.remove('scroll');let z=26;el.style.fontSize=z+'px';while(z>17.5&&el.scrollHeight>el.clientHeight+1){z-=.5;el.style.fontSize=z+'px'}if(el.scrollHeight>el.clientHeight+1)el.classList.add('scroll')};
+ const _t=fitText;fitText=function(){if(!ph())return _t();const el=document.querySelector('#rd .text');if(!el||!el.offsetParent)return eqRead();el.classList.remove('scroll');let z=26;el.style.fontSize=z+'px';while(z>17.5&&el.scrollHeight>el.clientHeight+1){z-=.5;el.style.fontSize=z+'px'}if(el.scrollHeight>el.clientHeight+1){el.style.fontSize='20px';el.classList.add('scroll')}};
  /* only shrink a card that is really too full */
  addEventListener('resize',()=>setTimeout(()=>{fitText();fitBig()},120));
 })();</script>
@@ -904,10 +905,10 @@ orderOK=function(got,right){if(_orderOK1(got,right))return true;try{return altOr
  const SIL='data:audio/wav;base64,UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQgAAAAAAAAAAAAAAA==';
  const unlock=()=>{if(used)return;used=true;try{au.src=SIL;const r=au.play();if(r&&r.catch)r.catch(()=>{used=false})}catch(e){used=false}};
  ['touchend','click','keydown'].forEach(ev=>addEventListener(ev,unlock,{capture:true,passive:true}));
- const get=f=>BL[f]||(BL[f]=fetch('audio/phone-calls/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete BL[f];throw e}));
+ const get=f=>BL[f]||(BL[f]=fetch('audio/phone-calls-slow/'+f).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}))).catch(e=>{delete BL[f];throw e}));
  const stop=()=>{req++;clearTimeout(_tm);try{au.pause()}catch(e){}try{speechSynthesis.cancel()}catch(e){}};
- window.speak=function(t){const f=AUD[nrm(t)];stop();const me=req;if(!f)return tts(t);
-  const p=location.protocol==='file:'?Promise.resolve('audio/phone-calls/'+f):get(f);
+ window.speak=function(t){const f=AUD[nrm(t)];stop();window._last=t;const me=req;if(!f)return tts(t);
+  const p=location.protocol==='file:'?Promise.resolve('audio/phone-calls-slow/'+f):get(f);
   setTimeout(()=>{const wait=(Date.now()-_sfxT<200)?600:0;_tm=setTimeout(()=>p.then(u=>{if(me!==req)return;au.src=u;const r=(typeof RATE!=='undefined'&&RATE===0)?0.8:1;au.defaultPlaybackRate=r;au.playbackRate=r;au.preservesPitch=true;au.webkitPreservesPitch=true;
    const pl=au.play();if(pl&&pl.catch)pl.catch(e=>{if(me===req&&location.protocol==='file:')tts(t)})}).catch(()=>{if(me===req)tts(t)}),wait)},0)};
  /* get the clips for this part ready */
