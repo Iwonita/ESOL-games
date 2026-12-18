@@ -463,5 +463,5 @@ speak=function(t){const f=AUD[nrmK(clean(t))];if(!f)return _tts(t);clearTimeout(
  try{if(_au)_au.pause()}catch(e){}_au=new Audio('audio/exam-essentials/'+f);_au.preservesPitch=true;_au.webkitPreservesPitch=true;_au.mozPreservesPitch=true;
  _au.playbackRate=RATE===0?0.8:1;_au.play().catch(()=>_tts(t))};
 setRate(1);startScreen();try{speechSynthesis.getVoices()}catch(e){}
-</script><script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
+</script><script>/* visit counter (anonymous, no cookies) – not counted on teacher devices or after not-me.html */(function(){try{if(localStorage.getItem('esolT')==='1')localStorage.setItem('skipgc','t');if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
 </body></html>

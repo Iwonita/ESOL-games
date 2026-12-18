@@ -912,6 +912,6 @@ if (lv === '1' || lv === '2') setLevel(+lv); else start();
 /* 22 Nov: after the screen is resized, the typing box grows to show the whole sentence */
 (function(){const _fit=fit;const g=()=>{const t=document.getElementById('tin');if(!t)return false;t.style.height='auto';t.style.height=t.scrollHeight+4+'px';return true};
 fit=function(){_fit();if(g()){_fit();g()}}})();
-</script><script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
+</script><script>/* visit counter (anonymous, no cookies) – not counted on teacher devices or after not-me.html */(function(){try{if(localStorage.getItem('esolT')==='1')localStorage.setItem('skipgc','t');if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
 </body>
 </html>

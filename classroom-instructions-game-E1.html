@@ -887,5 +887,5 @@ addEventListener('resize',()=>setTimeout(fitPiles,80))})();
 (function(){const _s=speak;speak=function(t){let x=String(t).trim();const words=x.replace(/[^A-Za-z' ]/g,' ').trim().split(/\s+/).filter(Boolean).length;
  if(words&&words<=2&&!/[.!?]$/.test(x))x=x+'.';
  if(words<=2&&RATE===0){RATE=1;_s(x);setTimeout(()=>{RATE=0},200)}else _s(x)}})();
-</script><script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
+</script><script>/* visit counter (anonymous, no cookies) – not counted on teacher devices or after not-me.html */(function(){try{if(localStorage.getItem('esolT')==='1')localStorage.setItem('skipgc','t');if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
 </body></html>
