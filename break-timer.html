@@ -80,4 +80,5 @@ function update(){
 function stopAll(){ clearInterval(tick); ring(false); document.body.className=''; $('title').textContent='Break time ☕'; $('time').textContent='15:00';
   $('msg').textContent='Please come back when you hear the music.'; $('choose').classList.remove('hide'); $('ctrl').classList.add('hide'); try{document.exitFullscreen()}catch(e){} }
 const q=new URLSearchParams(location.search).get('min'); if(q) $('time').textContent=fmt(+q*60);
-</script></body></html>
+</script><script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
+</body></html>

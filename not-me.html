@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Not me – Iwona's devices</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#1f2937;margin:0;display:flex;min-height:100vh;align-items:center;justify-content:center}
+ .card{background:#fff;border-radius:18px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:34px 30px;max-width:460px;text-align:center}
+ h1{font-size:26px;margin:0 0 12px}
+ p{font-size:18px;line-height:1.45;margin:10px 0}
+ .ok{color:#2E7D32}.no{color:#C00000}
+ button{margin-top:18px;font-size:16px;padding:10px 18px;border-radius:10px;border:1px solid #bbb;background:#fff;cursor:pointer}
+ a{color:#1F5FA8}
+</style>
+</head>
+<body>
+<div class="card">
+ <h1 id="msg"></h1>
+ <p id="info"></p>
+ <p><a href="./">← Back to the games</a></p>
+ <button id="undo"></button>
+</div>
+<script>
+var K='skipgc';
+function on(){try{return localStorage.getItem(K)==='t'}catch(e){return false}}
+function show(){
+ var m=document.getElementById('msg'),i=document.getElementById('info'),b=document.getElementById('undo');
+ if(on()){m.innerHTML='<span class="ok">✓ This device is not counted.</span>';i.textContent='You can open any game on this device – your visits are not counted. Do this once on each device you use.';b.textContent='Count this device again';}
+ else{m.innerHTML='<span class="no">This device is counted.</span>';i.textContent='Storage is blocked in this browser, or counting was switched back on.';b.textContent='Do not count this device';}
+}
+try{if(!location.hash.match(/count/))localStorage.setItem(K,'t')}catch(e){}
+document.getElementById('undo').onclick=function(){try{if(on())localStorage.removeItem(K);else localStorage.setItem(K,'t')}catch(e){}show()};
+show();
+</script>
+</body>
+</html>

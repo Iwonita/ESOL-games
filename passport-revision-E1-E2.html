@@ -711,4 +711,5 @@ function boot() {
 document.addEventListener('keydown', e => { if (!G || !G.card) return; const k = { a: 0, b: 1, c: 2, '1': 0, '2': 1, '3': 2 }[e.key.toLowerCase()]; if (k !== undefined) { const b = document.querySelectorAll('.opt')[k]; if (b && !b.disabled) b.click(); } if (e.key === 'Enter' || e.key === ' ') { const n = $('#next') || $('#go'); if (n) { e.preventDefault(); n.click(); } } });
 boot();
 </script>
+<script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
 </body></html>

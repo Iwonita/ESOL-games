@@ -375,4 +375,5 @@ function mkQR(){const u=$('qu').value.trim().split('?')[0];if(!/^https?:\/\//.te
  const P=new URLSearchParams(location.search);for(const k of[1,2]){const e=P.get('t'+k);if(e){st('rg-t'+k,e);st('rg-tn'+k,P.get('n'+k)||('Teacher '+k))}}
  const q=P.get('level');if(['1','2'].includes(q)){LEVEL=+q;$('lvsw').classList.add('hide')}else{const s=st('rg-level');if(['1','2'].includes(s))LEVEL=+s}
  [1,2].forEach(i=>$('lv'+i).classList.toggle('on',i===LEVEL));document.body.className='l'+LEVEL;home();try{speechSynthesis.getVoices()}catch(e){}}
-</script></body></html>
+</script><script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
+</body></html>

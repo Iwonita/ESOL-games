@@ -832,4 +832,5 @@ function altOrders(r){const out=[];const low=w=>w.toLowerCase().replace(/[,.]/g,
 orderOK=function(got,right){if(_orderOK1(got,right))return true;try{return altOrders(right).some(a=>_orderOK1(got,a))}catch(e){return false}};
 </script>
 <script>(function(){if(typeof fitBig!=='function')return;const _f=fitBig;fitBig=function(){_f();eqRead()};const _o=window.fitOpts;if(typeof _o==='function'){fitOpts=function(){_o();eqRead()}}addEventListener('resize',()=>setTimeout(eqRead,150))})();</script>
+<script>/* visit counter (anonymous, no cookies) – not counted on Iwona's devices: not-me.html */(function(){try{if(localStorage.getItem('skipgc')==='t')return}catch(e){}var s=document.createElement('script');s.async=true;s.src='https://gc.zgo.at/count.js';s.setAttribute('data-goatcounter','https://iwonita.goatcounter.com/count');document.head.appendChild(s)})();</script>
 </body></html>
